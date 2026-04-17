@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="description" content="Mr King Shop – Nuisettes élégantes, robes & t-shirts. Boutique mode premium Côte d'Ivoire. Vente au détail et en gros.">
+<title>Mr King Shop 👑 – Révélez votre élégance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────── */
+:root{
+  --ink:#0a0906;--ink2:#1e1c18;--paper:#fffef9;--cream:#f7f4ee;
+  --gold:#c9a24a;--gold2:#e8c97a;--gold3:#8a6620;
+  --muted:#9b9589;--border:#e8e2d6;
+  --wa:#25D366;--or:#ff6800;--mt:#ffcc00;--wv:#1a6fff;
+  --red:#e74c3c;--green:#27ae60;
+  --r4:4px;--r8:8px;--r12:12px;--r20:20px;--r99:999px;
+  --sh:0 2px 16px rgba(0,0,0,.08);--shg:0 4px 20px rgba(201,162,74,.3);
+  --fd:'Cormorant Garamond',serif;--fb:'Plus Jakarta Sans',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{max-width:100%;display:block;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font-family:var(--fb)}
+input,textarea,select{-webkit-appearance:none;appearance:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ─── UTILITY ─────────────────────────────────────── */
+.hide{display:none!important}
+.gold{color:var(--gold)}
+.reval{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reval.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ─── TOAST ───────────────────────────────────────── */
+#toast{position:fixed;top:16px;right:16px;z-index:9999;display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r8);
+  box-shadow:0 8px 32px rgba(0,0,0,.2);font-size:13px;font-weight:600;max-width:300px;
+  transform:translateX(120%);transition:transform .35s var(--ease);border-left:3px solid var(--gold)}
+#toast.on{transform:translateX(0)}
+
+/* ─── NAVBAR ──────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:800;height:64px;padding:0 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .3s var(--ease);background:transparent}
+.nav.s{background:rgba(10,9,6,.96);backdrop-filter:blur(20px);height:56px;
+  border-bottom:1px solid rgba(201,162,74,.15)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-ring{width:34px;height:34px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:700;font-size:16px;color:var(--ink);flex-shrink:0}
+.logo-name{font-family:var(--fd);font-size:20px;font-weight:600;color:#fff;letter-spacing:1.5px}
+.logo-name b{color:var(--gold)}
+.nav-mid{display:flex;gap:28px;list-style:none}
+.nav-mid a{color:rgba(255,255,255,.75);font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;transition:color .25s;position:relative}
+.nav-mid a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .25s}
+.nav-mid a:hover{color:var(--gold)}.nav-mid a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:10px}
+.ico-btn{background:none;border:none;color:#fff;font-size:20px;padding:7px;cursor:pointer;
+  transition:color .25s;position:relative}
+.ico-btn:hover{color:var(--gold)}
+.c-badge{position:absolute;top:1px;right:1px;width:17px;height:17px;background:var(--gold);
+  color:var(--ink);border-radius:50%;font-size:9px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  transform:scale(0);transition:transform .25s}
+.c-badge.on{transform:scale(1)}
+.ham{display:none;flex-direction:column;gap:4.5px;background:none;border:none;padding:5px;cursor:pointer}
+.ham span{display:block;width:22px;height:1.5px;background:#fff;transition:all .3s}
+
+/* ─── MOBILE MENU ─────────────────────────────────── */
+.mob-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:850;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.mob-bg.on{opacity:1;pointer-events:all}
+.mob-menu{position:fixed;top:0;right:0;bottom:0;width:270px;
+  background:#111;z-index:900;transform:translateX(100%);
+  transition:transform .35s var(--ease);padding:64px 24px 24px;
+  display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(201,162,74,.12)}
+.mob-menu.on{transform:none}
+.mob-menu a{color:rgba(255,255,255,.65);font-size:12px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  transition:color .25s;display:flex;align-items:center;gap:8px}
+.mob-menu a:hover{color:var(--gold)}
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero{min-height:100vh;background:var(--ink2);position:relative;
+  display:flex;align-items:center;overflow:hidden}
+.hero-grain{position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px}
+.hero-glow{position:absolute;top:20%;left:50%;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(201,162,74,.12) 0%,transparent 65%);
+  transform:translateX(-30%);pointer-events:none}
+.hero-grid-lines{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,162,74,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,162,74,.03) 1px,transparent 1px);
+  background-size:56px 56px}
+.hero-side{position:absolute;right:0;top:0;bottom:0;width:44%;
+  background:linear-gradient(160deg,#18130a,#0d0906);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-side::before{content:'K';position:absolute;font-family:var(--fd);font-size:400px;
+  font-weight:700;color:rgba(201,162,74,.04);line-height:1;user-select:none}
+.hero-float{position:relative;z-index:2;border:1px solid rgba(201,162,74,.2);
+  padding:28px;text-align:center;background:rgba(255,255,255,.02);
+  backdrop-filter:blur(10px);max-width:220px;
+  animation:fl 4s ease infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero-float-ico{font-size:72px;margin-bottom:10px;display:block}
+.hero-float-name{font-family:var(--fd);font-size:18px;color:#fff;margin-bottom:6px}
+.hero-float-price{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.hero-content{position:relative;z-index:2;padding:120px 5% 80px;max-width:600px}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(201,162,74,.3);padding:5px 14px;
+  background:rgba(201,162,74,.08);margin-bottom:24px;border-radius:var(--r99);
+  animation:fu .8s .2s both}
+.pill-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.hero-pill span{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.hero-h1{font-family:var(--fd);font-size:clamp(52px,9vw,96px);font-weight:300;
+  line-height:1.03;color:#fff;margin-bottom:16px;animation:fu .8s .4s both}
+.hero-h1 em{font-style:italic;color:var(--gold);display:block}
+.hero-sub{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:40px;animation:fu .8s .6s both}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fu .8s .8s both}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;z-index:2;
+  animation:fu .8s 1.2s both}
+.hero-scroll span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:sl 2s ease infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ─── BUTTONS ─────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  border:none;font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;transition:all .25s var(--ease);padding:14px 28px;border-radius:var(--r4)}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--gold2);box-shadow:var(--shg)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--ink2)}
+.btn-out{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}.btn-out:hover{border-color:var(--gold);color:var(--gold)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#1faa56;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+.btn-cream{background:var(--cream);color:var(--ink);border:1px solid var(--border)}.btn-cream:hover{border-color:var(--gold)}
+.btn-lg{padding:16px 36px;font-size:12px}
+.btn-sm{padding:9px 18px;font-size:10px}
+.btn-full{width:100%}
+.btn-round{border-radius:var(--r99)}
+
+/* ─── TRUST BAR ───────────────────────────────────── */
+.trust{background:var(--ink);border-top:1px solid rgba(201,162,74,.1);
+  border-bottom:1px solid rgba(201,162,74,.1);padding:16px 4%}
+.trust-in{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:8px}
+.ti-ico{color:var(--gold);font-size:15px}
+.ti-txt{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.6);white-space:nowrap}
+
+/* ─── SECTIONS ────────────────────────────────────── */
+.sec{padding:80px 4%}
+.sec-dark{background:var(--ink2)}
+.sec-cream{background:var(--cream)}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sec-label::before,.sec-label::after{content:'—';margin:0 6px;opacity:.4}
+.sec-title{font-family:var(--fd);font-size:clamp(30px,5vw,52px);font-weight:300;line-height:1.15}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-title.lt{color:#fff}
+.sec-sub{font-size:14px;color:var(--muted);line-height:1.8;margin-top:12px;max-width:480px}
+.sec-sub.cx{margin:12px auto 0}
+.sec-sub.lt{color:rgba(255,255,255,.5)}
+
+/* ─── DUAL MODE ───────────────────────────────────── */
+.dual{display:grid;grid-template-columns:1fr 1fr}
+.dcard{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer}
+.dcard-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:180px;transition:transform .6s var(--ease)}
+.dcard:hover .dcard-bg{transform:scale(1.06)}
+.dcard:nth-child(1) .dcard-bg{background:linear-gradient(135deg,#1a1208,#0a0804)}
+.dcard:nth-child(2) .dcard-bg{background:linear-gradient(135deg,#0a0f1a,#050a12)}
+.dcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.15) 60%,transparent);
+  transition:background .35s}
+.dcard:hover .dcard-ov{background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.3) 60%,rgba(201,162,74,.06))}
+.dcard-body{position:relative;z-index:2;padding:32px;width:100%}
+.dcard-tag{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block}
+.dcard-title{font-family:var(--fd);font-size:clamp(24px,3vw,38px);font-weight:400;color:#fff;margin-bottom:10px;line-height:1.2}
+.dcard-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:20px}
+
+/* ─── SEARCH ──────────────────────────────────────── */
+.search-wrap{background:var(--cream);padding:20px 4%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);position:sticky;top:56px;z-index:300}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-inp{width:100%;border:1.5px solid var(--border);border-radius:var(--r8);
+  padding:11px 40px 11px 14px;font-size:14px;outline:none;background:#fff;transition:border-color .25s}
+.search-inp:focus{border-color:var(--gold)}
+.search-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;font-size:17px;color:var(--muted);cursor:pointer}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border:1.5px solid var(--border);border-radius:var(--r99);
+  background:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;cursor:pointer;color:var(--muted);transition:all .25s;white-space:nowrap}
+.chip.on,.chip:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+select.chip{appearance:none;cursor:pointer}
+
+/* ─── PRODUCTS GRID ───────────────────────────────── */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.ftab{padding:8px 20px;border:1.5px solid var(--border);border-radius:var(--r99);
+  background:none;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;color:var(--muted);transition:all .25s}
+.ftab.on,.ftab:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.pcard{cursor:pointer;background:#fff;border-radius:var(--r12);overflow:hidden;
+  box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.pcard-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream)}
+.pcard-img img,.pcard-ph{width:100%;height:100%;object-fit:cover;
+  transition:transform .5s var(--ease)}
+.pcard-ph{display:flex;align-items:center;justify-content:center;font-size:72px;
+  background:linear-gradient(135deg,var(--cream),var(--border))}
+.pcard:hover .pcard-img img,.pcard:hover .pcard-ph{transform:scale(1.04)}
+.pcard-badge{position:absolute;top:12px;left:12px;padding:4px 9px;
+  font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;border-radius:var(--r4)}
+.bp{background:var(--gold);color:var(--ink)}
+.bn{background:var(--ink);color:#fff}
+.bh{background:var(--red);color:#fff}
+.pcard-actions{position:absolute;bottom:0;left:0;right:0;display:flex;
+  transform:translateY(100%);transition:transform .35s var(--ease)}
+.pcard:hover .pcard-actions{transform:none}
+.padd{flex:1;padding:12px 8px;border:none;background:var(--ink);color:#fff;
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .25s}
+.padd:hover{background:var(--ink2)}
+.pwa{flex:0 0 44px;background:var(--wa);color:#fff;border:none;font-size:18px;cursor:pointer;transition:background .25s}
+.pwa:hover{background:#1faa56}
+.pcard-body{padding:14px 16px 16px}
+.pcard-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.pcard-name{font-family:var(--fd);font-size:18px;font-weight:400;line-height:1.2;margin-bottom:8px}
+.pcard-prices{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.pcard-p{font-size:16px;font-weight:800}
+.pcard-op{font-size:12px;color:var(--muted);text-decoration:line-through}
+.pcard-d{font-size:11px;font-weight:800;color:var(--gold)}
+.pcard-meta{display:flex;align-items:center;gap:8px}
+.pcard-stars{color:var(--gold);font-size:11px}
+.pcard-sold{font-size:11px;color:var(--muted)}
+
+/* ─── PRODUCT MODAL ───────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(6px)}
+.overlay.on{opacity:1;pointer-events:all}
+.prod-modal{background:#fff;width:100%;max-width:820px;max-height:92vh;overflow-y:auto;
+  border-radius:var(--r12);display:grid;grid-template-columns:1fr 1fr;
+  transform:translateY(20px);transition:transform .3s var(--ease)}
+.overlay.on .prod-modal{transform:none}
+.pm-img{background:var(--cream);display:flex;align-items:center;justify-content:center;
+  overflow:hidden;min-height:360px;position:relative;border-radius:var(--r12) 0 0 var(--r12)}
+.pm-img img{width:100%;height:100%;object-fit:cover}
+.pm-ph{font-size:110px;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.pm-body{padding:36px;display:flex;flex-direction:column}
+.pm-cat{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.pm-name{font-family:var(--fd);font-size:32px;font-weight:300;line-height:1.12;margin-bottom:12px}
+.pm-price{font-size:22px;font-weight:800;margin-bottom:12px}
+.pm-desc{font-size:13px;line-height:1.85;color:var(--muted);
+  margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);flex:1}
+.sz-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.sz-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.sz-btn{width:40px;height:40px;border:1.5px solid var(--border);background:none;
+  cursor:pointer;font-size:11px;font-weight:700;border-radius:var(--r4);transition:all .25s}
+.sz-btn.on,.sz-btn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.pm-btns{display:flex;flex-direction:column;gap:8px}
+
+/* ─── CART DRAWER ─────────────────────────────────── */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;
+  opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.drawer-bg.on{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;
+  background:#fff;z-index:1100;transform:translateX(100%);
+  transition:transform .4s var(--ease);display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(0,0,0,.15)}
+.drawer.on{transform:none}
+.dr-head{padding:20px 22px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.dr-title{font-family:var(--fd);font-size:24px;font-weight:400}
+.dr-close{background:none;border:none;font-size:20px;cursor:pointer;
+  color:var(--muted);transition:color .25s;width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;border-radius:var(--r99)}
+.dr-close:hover{color:var(--ink);background:var(--cream)}
+.dr-body{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.cart-empty-st{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;text-align:center;color:var(--muted);padding:32px}
+.cart-line{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.cl-img{width:68px;height:84px;flex-shrink:0;background:var(--cream);
+  border-radius:var(--r8);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cl-img img{width:100%;height:100%;object-fit:cover}
+.cl-img-ph{font-size:28px}
+.cl-info{flex:1;min-width:0}
+.cl-name{font-family:var(--fd);font-size:16px;margin-bottom:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-cat{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:7px}
+.cl-price{font-weight:800;font-size:14px}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.qbtn{width:26px;height:26px;border:1.5px solid var(--border);background:none;
+  cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--r4);transition:all .25s;font-weight:700}
+.qbtn:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.qnum{font-weight:800;font-size:14px;min-width:18px;text-align:center}
+.cl-del{background:none;border:none;cursor:pointer;color:var(--muted);
+  font-size:15px;padding:4px;transition:color .25s;align-self:flex-start;margin-left:auto}
+.cl-del:hover{color:var(--red)}
+.dr-foot{padding:16px 22px 22px;border-top:1px solid var(--border)}
+.dr-tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dr-tot-lbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.dr-tot-amt{font-family:var(--fd);font-size:26px;font-weight:600}
+.dr-btns{display:flex;flex-direction:column;gap:8px}
+
+/* ─── CHECKOUT MODAL ──────────────────────────────── */
+.modal-box{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+  border-radius:var(--r12);transform:translateY(20px);transition:transform .3s var(--ease)}
+.overlay.on .modal-box{transform:none}
+.mh{padding:22px 26px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.mh-title{font-family:var(--fd);font-size:24px;font-weight:400}
+.mb{padding:20px 26px}
+.mf{padding:0 26px 26px}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fi,.fsel{width:100%;border:1.5px solid var(--border);border-radius:var(--r8);
+  padding:12px 14px;font-size:14px;outline:none;transition:border-color .25s;background:#fff}
+.fi:focus,.fsel:focus{border-color:var(--gold)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay-opts{display:flex;flex-direction:column;gap:8px}
+.popt{display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border:1.5px solid var(--border);border-radius:var(--r8);cursor:pointer;transition:all .25s}
+.popt.on{border-color:var(--gold);background:rgba(201,162,74,.05)}
+.popt input{accent-color:var(--gold)}
+.popt-ico{font-size:22px}
+.popt-info{flex:1}
+.popt-name{font-size:13px;font-weight:700}
+.popt-num{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+
+/* ─── SUCCESS ─────────────────────────────────────── */
+.success-box{text-align:center;padding:52px 36px}
+.success-ico{font-size:64px;margin-bottom:18px;display:block}
+.success-h{font-family:var(--fd);font-size:32px;font-weight:300;margin-bottom:12px}
+.success-p{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:28px}
+
+/* ─── FEATURED ────────────────────────────────────── */
+.feat-wrap{background:var(--ink2);padding:80px 4%;position:relative;overflow:hidden}
+.feat-wrap::before{content:'KING';position:absolute;right:-2%;top:50%;transform:translateY(-50%);
+  font-family:var(--fd);font-size:300px;font-weight:800;color:rgba(201,162,74,.03);
+  pointer-events:none;white-space:nowrap;line-height:1}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.feat-img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r8);background:var(--ink)}
+.feat-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:160px;background:linear-gradient(160deg,#18130a,#0d0904)}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-tag{position:absolute;top:20px;left:0;background:var(--gold);color:var(--ink);
+  font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:0 var(--r4) var(--r4) 0}
+.feat-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.fstat{border-left:2px solid rgba(201,162,74,.2);padding-left:14px}
+.fstat-n{font-family:var(--fd);font-size:38px;font-weight:300;color:var(--gold);line-height:1}
+.fstat-l{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:3px}
+
+/* ─── WHOLESALE ───────────────────────────────────── */
+.wh-wrap{background:var(--ink2);padding:80px 4%}
+.wh-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:48px}
+.wh-point{display:flex;gap:14px;padding:18px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(201,162,74,.1);border-radius:var(--r8);margin-bottom:12px}
+.wh-point-ico{font-size:22px;flex-shrink:0;margin-top:2px}
+.wh-point-name{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px;letter-spacing:.3px}
+.wh-point-txt{font-size:12px;color:rgba(255,255,255,.45);line-height:1.5}
+.tier{display:flex;align-items:center;justify-content:space-between;
+  padding:20px;border:1px solid rgba(255,255,255,.08);border-radius:var(--r8);margin-bottom:10px;
+  transition:all .25s;position:relative;overflow:hidden}
+.tier:hover,.tier.best{border-color:var(--gold);background:rgba(201,162,74,.06)}
+.tier-best-tag{position:absolute;top:0;right:0;background:var(--gold);color:var(--ink);
+  font-size:8px;font-weight:800;letter-spacing:1.5px;padding:4px 9px;text-transform:uppercase}
+.tier-qty{font-family:var(--fd);font-size:26px;font-weight:400;color:#fff}
+.tier-qty span{font-size:12px;font-weight:400;color:rgba(255,255,255,.4);font-family:var(--fb);margin-left:4px}
+.tier-price{text-align:right}
+.tier-unit{font-size:18px;font-weight:800;color:var(--gold)}
+.tier-total{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px}
+.wh-video{background:rgba(255,255,255,.04);border:1px solid rgba(201,162,74,.12);
+  border-radius:var(--r8);overflow:hidden;aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.wh-video iframe{width:100%;height:100%;border:none}
+.wh-video-ph{display:flex;flex-direction:column;align-items:center;gap:7px;color:rgba(255,255,255,.25);text-align:center;padding:16px}
+.wh-video-ph-ico{font-size:36px}
+
+/* ─── PROMO BANNER ────────────────────────────────── */
+.promo-banner{background:var(--gold);padding:64px 4%;position:relative;overflow:hidden}
+.promo-banner::before{content:'SOLDES';position:absolute;right:-1%;top:50%;transform:translateY(-50%);
+  font-family:var(--fd);font-size:180px;font-weight:800;color:rgba(0,0,0,.07);
+  pointer-events:none;white-space:nowrap;line-height:1}
+.promo-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
+.promo-title{font-family:var(--fd);font-size:clamp(24px,4vw,48px);font-weight:300;color:var(--ink);line-height:1.15}
+.promo-title strong{font-weight:700;display:block}
+.promo-note{font-size:13px;color:rgba(0,0,0,.55);margin-top:8px}
+.countdown{display:flex;gap:12px;margin-top:16px}
+.cd{background:rgba(0,0,0,.1);padding:10px 14px;text-align:center;border-radius:var(--r8);min-width:60px}
+.cd-n{font-family:var(--fd);font-size:32px;font-weight:600;color:var(--ink);line-height:1;display:block}
+.cd-l{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.45);margin-top:3px}
+.offer-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.offer-tag{background:rgba(0,0,0,.1);border:1px solid rgba(0,0,0,.15);padding:7px 12px;
+  font-size:11px;font-weight:700;color:var(--ink);border-radius:var(--r4)}
+
+/* ─── TESTIMONIALS ────────────────────────────────── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:#fff;border-radius:var(--r12);padding:28px;
+  box-shadow:var(--sh);border-bottom:3px solid transparent;transition:border-color .25s}
+.tcard:hover{border-color:var(--gold)}
+.tcard-hd{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.tcard-av{width:44px;height:44px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--ink);flex-shrink:0}
+.tcard-av img{width:100%;height:100%;object-fit:cover}
+.tcard-name{font-weight:700;font-size:13px;margin-bottom:1px}
+.tcard-loc{font-size:11px;color:var(--muted)}
+.tcard-stars{color:var(--gold);font-size:13px;margin-bottom:10px}
+.tcard-txt{font-family:var(--fd);font-size:16px;font-style:italic;line-height:1.8;color:var(--muted)}
+.tcard-prod{font-size:11px;font-weight:700;color:var(--gold);margin-top:10px}
+
+/* ─── FAQ ─────────────────────────────────────────── */
+.faq{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:1px}
+.faq-item{background:#fff;border-radius:var(--r8);margin-bottom:8px;overflow:hidden;border:1px solid var(--border)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;background:none;border:none;cursor:pointer;font-size:14px;font-weight:600;text-align:left;gap:10px;transition:color .25s}
+.faq-q:hover,.faq-item.on .faq-q{color:var(--gold)}
+.faq-arr{font-size:18px;transition:transform .3s;flex-shrink:0}
+.faq-item.on .faq-arr{transform:rotate(45deg)}
+.faq-a{font-size:13px;line-height:1.85;color:var(--muted);
+  max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .3s}
+.faq-item.on .faq-a{max-height:300px;padding:0 22px 18px}
+
+/* ─── SOCIALS ─────────────────────────────────────── */
+.soc-grid{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.soc-card{display:flex;align-items:center;gap:10px;padding:14px 22px;
+  border:1.5px solid rgba(255,255,255,.1);border-radius:var(--r8);transition:all .25s;text-decoration:none}
+.soc-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.soc-ico{font-size:22px}
+.soc-name{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff}
+.soc-handle{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+
+/* ─── ABOUT ───────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.about-vis{background:var(--ink2);display:flex;align-items:center;justify-content:center;
+  font-size:120px;position:relative;overflow:hidden}
+.about-vis::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(201,162,74,.15) 0%,transparent 70%)}
+.about-body{background:var(--cream);padding:64px;display:flex;flex-direction:column;justify-content:center}
+.aval{display:flex;gap:13px;margin-bottom:18px}
+.aval-ico{width:32px;height:32px;background:var(--gold);border-radius:var(--r4);
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:2px}
+.aval-name{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.aval-txt{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ─── PAYMENT ─────────────────────────────────────── */
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:820px;margin:36px auto 0}
+.pay-card{border:1px solid rgba(255,255,255,.08);border-radius:var(--r12);padding:26px 20px;
+  text-align:center;transition:all .25s}
+.pay-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pay-ico{font-size:32px;margin-bottom:11px}
+.pay-brand{font-weight:800;font-size:13px;letter-spacing:.5px;color:#fff;margin-bottom:5px}
+.pay-num{font-size:14px;font-weight:800;letter-spacing:1px;margin-bottom:7px}
+.cOR{color:var(--or)}.cMT{color:var(--mt)}.cWV{color:var(--wv)}
+.pay-note{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:1px;text-transform:uppercase}
+.pay-delivery{border:1px solid rgba(201,162,74,.2);background:rgba(201,162,74,.04);
+  border-radius:var(--r8);padding:20px;max-width:820px;margin:14px auto 0;
+  display:flex;align-items:center;gap:14px}
+.pay-del-ico{font-size:28px}
+.pay-del-name{font-weight:700;font-size:14px;color:#fff;margin-bottom:3px}
+.pay-del-txt{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.05);padding:64px 4% 32px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.foot-desc{font-size:13px;line-height:1.85;color:rgba(255,255,255,.33);margin:14px 0 20px;max-width:250px}
+.foot-socs{display:flex;gap:9px}
+.fsoc{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  color:rgba(255,255,255,.4);transition:all .25s;text-decoration:none}
+.fsoc:hover{border-color:var(--gold);color:var(--gold)}
+.foot-title{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-links a{font-size:13px;color:rgba(255,255,255,.33);transition:color .25s}
+.foot-links a:hover{color:var(--gold)}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:32px;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:11px;color:rgba(255,255,255,.2)}
+.foot-copy b{color:var(--gold)}
+
+/* ─── WA FLOAT ────────────────────────────────────── */
+.wafloat{position:fixed;bottom:24px;right:24px;z-index:700;
+  display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;
+  padding:13px 18px;border-radius:var(--r99);font-size:12px;font-weight:700;
+  box-shadow:0 6px 24px rgba(37,211,102,.38);text-decoration:none;transition:all .25s;
+  animation:wabob 3.5s ease infinite}
+@keyframes wabob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.wafloat:hover{padding-right:24px;box-shadow:0 8px 32px rgba(37,211,102,.5);animation:none}
+.wa-ico{font-size:21px}.wa-txt{letter-spacing:.5px}
+
+/* ─── ADMIN SHELL ─────────────────────────────────── */
+.adm-login{position:fixed;inset:0;z-index:6000;
+  background:radial-gradient(ellipse at 55% 40%,#1a1208 0%,var(--ink) 65%);
+  display:none;align-items:center;justify-content:center;padding:16px}
+.adm-login.on{display:flex}
+.adm-login-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,162,74,.18);
+  border-radius:var(--r12);padding:40px 32px;width:100%;max-width:380px;
+  backdrop-filter:blur(20px)}
+.adm-login-logo{text-align:center;margin-bottom:28px}
+.adm-h2{font-family:var(--fd);font-size:30px;font-weight:300;color:#fff;text-align:center;margin-bottom:6px}
+.adm-sub{font-size:11px;color:rgba(255,255,255,.3);text-align:center;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:28px}
+.adm-inp{width:100%;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);
+  border-radius:var(--r8);padding:13px 15px;font-size:14px;color:#fff;outline:none;
+  margin-bottom:10px;transition:border-color .25s}
+.adm-inp:focus{border-color:var(--gold)}
+.adm-inp::placeholder{color:rgba(255,255,255,.2)}
+.adm-err{color:#ff7070;font-size:12px;text-align:center;min-height:16px;margin-bottom:10px;font-weight:500}
+.adm-hint{font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:16px;line-height:1.7}
+.adm-hint b{color:rgba(255,255,255,.32)}
+
+/* ─── ADMIN PANEL ─────────────────────────────────── */
+.adm-panel{position:fixed;inset:0;z-index:5000;background:#f0ede7;display:none;flex-direction:column}
+.adm-panel.on{display:flex}
+/* TOP BAR */
+.adm-top{background:var(--ink);height:58px;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  border-bottom:1px solid rgba(201,162,74,.15)}
+.adm-top-l{display:flex;align-items:center;gap:10px}
+.adm-badge{background:var(--gold);color:var(--ink);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;border-radius:var(--r4)}
+.adm-exit{background:none;border:none;color:rgba(255,255,255,.45);font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:color .25s;
+  display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r4)}
+.adm-exit:hover{color:var(--gold);background:rgba(201,162,74,.08)}
+/* LAYOUT */
+.adm-body{display:flex;flex:1;overflow:hidden}
+/* SIDEBAR */
+.adm-sb{width:210px;background:#181512;flex-shrink:0;overflow-y:auto;padding:16px 0}
+.adm-sb-group{padding:0 0 12px}
+.adm-sb-sep{font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.2);padding:12px 20px 6px}
+.adm-sb a{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:11px;
+  font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,.4);text-decoration:none;
+  transition:all .25s;cursor:pointer;border-left:2px solid transparent}
+.adm-sb a.on,.adm-sb a:hover{color:var(--gold);background:rgba(201,162,74,.07);border-left-color:var(--gold)}
+.adm-sb a .ico{font-size:16px}
+/* MAIN */
+.adm-main{flex:1;overflow-y:auto;padding:24px}
+.apage{display:none}.apage.on{display:block}
+/* STAT CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.scard{background:#fff;border-radius:var(--r8);padding:20px;border-top:3px solid var(--gold);box-shadow:var(--sh)}
+.scard-n{font-family:var(--fd);font-size:34px;font-weight:300;line-height:1}
+.scard-l{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+/* CARDS */
+.acard{background:#fff;border-radius:var(--r12);padding:24px;margin-bottom:18px;box-shadow:var(--sh)}
+.acard-title{font-family:var(--fd);font-size:20px;font-weight:400;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding-bottom:14px;border-bottom:1px solid var(--border)}
+/* QUICK ADD (Shopify-like) */
+.quick-add{display:grid;grid-template-columns:1fr 1fr 120px auto;gap:10px;align-items:end;
+  margin-bottom:16px;padding:16px;background:var(--cream);border-radius:var(--r8);border:1.5px solid var(--border)}
+.quick-add-title{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.af{width:100%;border:1.5px solid var(--border);border-radius:var(--r8);padding:11px 13px;
+  font-size:14px;outline:none;transition:border-color .25s;background:#fff}
+.af:focus{border-color:var(--gold)}
+.af-ta{resize:vertical;min-height:80px}
+.al{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.af-g{margin-bottom:14px}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+/* IMAGE UPLOAD */
+.img-drop{border:2px dashed var(--border);border-radius:var(--r8);padding:24px;
+  text-align:center;cursor:pointer;transition:all .3s;margin-bottom:14px;position:relative;
+  background:#fff}
+.img-drop:hover{border-color:var(--gold);background:rgba(201,162,74,.03)}
+.img-drop input{display:none}
+.img-preview{max-height:140px;margin:0 auto 10px;border-radius:var(--r4);display:none;border:1px solid var(--border)}
+.img-drop-ico{font-size:32px;margin-bottom:7px}
+.img-drop-txt{font-size:13px;font-weight:600;color:var(--muted)}
+.img-drop-sub{font-size:11px;color:rgba(0,0,0,.3);margin-top:3px}
+/* TOGGLES */
+.tog-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.tog-item{display:flex;align-items:center;gap:8px}
+.tog{width:42px;height:23px;background:var(--border);border:none;border-radius:var(--r99);
+  cursor:pointer;position:relative;transition:background .25s;flex-shrink:0}
+.tog.on{background:var(--gold)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;
+  background:#fff;border-radius:50%;transition:transform .25s}
+.tog.on::after{transform:translateX(19px)}
+.tog-lbl{font-size:12px;font-weight:600;cursor:pointer}
+/* ADMIN BUTTONS */
+.ab{background:var(--gold);color:var(--ink);border:none;border-radius:var(--r8);
+  padding:11px 24px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.ab:hover{background:var(--gold2)}
+.ab-out{background:#fff;border:1.5px solid var(--border);color:var(--muted)}.ab-out:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+.ab-red{background:var(--red);color:#fff}.ab-red:hover{background:#c0392b}
+.ab-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+/* PRODUCT TABLE */
+.ptable{width:100%;border-collapse:collapse}
+.ptable th{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--border);text-align:left}
+.ptable td{padding:12px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.ptable tr:hover td{background:var(--cream)}
+.ptable-img{width:48px;height:58px;border-radius:var(--r4);overflow:hidden;
+  background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:20px}
+.ptable-img img{width:100%;height:100%;object-fit:cover}
+.ptable-acts{display:flex;gap:7px}
+.tba{padding:6px 11px;border:none;font-size:9px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;transition:all .25s;border-radius:var(--r4)}
+.tba-e{background:var(--cream);color:var(--ink)}.tba-e:hover{background:var(--ink);color:#fff}
+.tba-d{background:rgba(231,76,60,.1);color:var(--red)}.tba-d:hover{background:var(--red);color:#fff}
+/* MOBILE ADMIN BOTTOM NAV */
+.adm-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.08);padding:8px 0;z-index:5100;
+  grid-template-columns:repeat(5,1fr)}
+.adm-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;
+  color:rgba(255,255,255,.4);font-size:9px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;cursor:pointer;transition:color .25s;text-decoration:none}
+.adm-bottom-nav a.on,.adm-bottom-nav a:hover{color:var(--gold)}
+.adm-bottom-nav a span:first-child{font-size:20px}
+
+/* ─── GUIDE ───────────────────────────────────────── */
+.guide-wrap{max-width:700px;margin:0 auto}
+.guide-step{display:flex;gap:16px;padding:20px;background:#fff;border-radius:var(--r12);
+  margin-bottom:12px;box-shadow:var(--sh);border-left:3px solid var(--gold)}
+.guide-num{width:36px;height:36px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+  color:var(--ink);flex-shrink:0}
+.guide-step-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.guide-step-txt{font-size:13px;color:var(--muted);line-height:1.65}
+.guide-tip{background:rgba(201,162,74,.08);border:1px solid rgba(201,162,74,.2);
+  border-radius:var(--r8);padding:14px 16px;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.guide-tip-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.guide-tip-txt{font-size:13px;color:var(--muted);line-height:1.6}
+.guide-tip-txt strong{color:var(--ink)}
+
+/* ─── ADMIN NOTE BOX ──────────────────────────────── */
+.adm-note{background:rgba(201,162,74,.08);border:1px solid rgba(201,162,74,.2);
+  border-radius:var(--r8);padding:14px 16px;font-size:13px;color:var(--muted);
+  line-height:1.7;margin-top:14px}
+.adm-note strong{color:var(--ink)}
+.adm-note.green{background:rgba(39,174,96,.08);border-color:rgba(39,174,96,.2)}
+.adm-note.red{background:rgba(231,76,60,.08);border-color:rgba(231,76,60,.2)}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:1100px){
+  .feat-grid,.wh-grid{grid-template-columns:1fr;gap:40px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr 1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .pay-grid{grid-template-columns:1fr;max-width:360px}
+}
+@media(max-width:900px){
+  .dual{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .about-vis{min-height:240px}
+  .about-body{padding:48px 5%}
+  .promo-grid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .prod-modal{grid-template-columns:1fr;max-width:400px}
+  .pm-img{min-height:240px;border-radius:var(--r12) var(--r12) 0 0}
+  .pm-body{padding:24px}
+  .af-row{grid-template-columns:1fr}
+  .adm-sb{display:none}
+  .adm-bottom-nav{display:grid}
+  .adm-main{padding-bottom:72px}
+  .stat-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-mid,.nav-search-wrap{display:none}
+  .ham{display:flex}
+  .hero-side{display:none}
+  .hero-content{padding:96px 4% 64px;max-width:100%}
+  .hero-btns{flex-direction:column}
+  .pgrid{grid-template-columns:1fr 1fr;gap:14px}
+  .drawer{width:100vw}
+  .foot-grid{grid-template-columns:1fr}
+  .sec{padding:64px 4%}
+  .wafloat .wa-txt{display:none}
+  .wafloat{padding:13px;border-radius:50%;animation:none}
+  .search-wrap{top:56px}
+  .quick-add{grid-template-columns:1fr;gap:10px}
+  .f2{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .pgrid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr}
+  .mh,.mb,.mf{padding-left:16px;padding-right:16px}
+  .acard{padding:16px}
+  .tcard{padding:20px}
+}
+</style>
+<!-- TOAST -->
+<div id="toast">✓ <span id="toast-msg">Message</span></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/2250554583687?text=Bonjour%20Mr%20King%20Shop%20!%20Je%20suis%20int%C3%A9ress%C3%A9e%20par%20vos%20produits." class="wafloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="wa-ico">💬</span><span class="wa-txt">Commander via WhatsApp</span>
+</a>
+
+<!-- ━━━━━ NAVBAR ━━━━━ -->
+<nav class="nav" id="nav">
+  <a href="#" class="logo">
+    <div class="logo-ring">K</div>
+    <span class="logo-name">Mr <b>King</b> Shop</span>
+  </a>
+  <ul class="nav-mid" id="navLinks">
+    <li><a href="#shop">Boutique</a></li>
+    <li><a href="#gros">Grossiste</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="ico-btn" onclick="openCart()" aria-label="Panier">
+      🛍️<span class="c-badge" id="cartBadge">0</span>
+    </button>
+    <button class="ico-btn" onclick="openAdmLogin()" title="Espace Admin" aria-label="Admin">⚙️</button>
+    <button class="ham" id="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-bg" id="mobBg" onclick="toggleMob()"></div>
+<div class="mob-menu" id="mobMenu">
+  <a href="#shop" onclick="toggleMob()">🛍️ Boutique</a>
+  <a href="#gros" onclick="toggleMob()">💼 Grossiste</a>
+  <a href="#temoignages" onclick="toggleMob()">⭐ Avis</a>
+  <a href="#faq" onclick="toggleMob()">❓ FAQ</a>
+  <a href="https://wa.me/2250554583687" target="_blank" onclick="toggleMob()">💬 WhatsApp : 05 54 58 36 87</a>
+  <a href="javascript:void(0)" onclick="toggleMob();openAdmLogin()">⚙️ Espace Admin</a>
+</div>
+
+<!-- ━━━━━ HERO ━━━━━ -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-side">
+    <div class="hero-float">
+      <span class="hero-float-ico">🌙</span>
+      <div class="hero-float-name">Nuisette Céleste</div>
+      <div class="hero-float-price">À partir de 12 500 FCFA</div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-pill"><span class="pill-dot"></span><span>Collection Exclusive 2025</span></div>
+    <h1 class="hero-h1">Révélez<br>votre <em>élégance</em></h1>
+    <p class="hero-sub">Nuisettes · Robes · T-shirts — Mode premium accessible</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn btn-gold btn-lg">👗 Acheter pour moi</a>
+      <a href="#gros" class="btn btn-out btn-lg">💼 Acheter en gros</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-in">
+    <div class="ti"><span class="ti-ico">🔒</span><span class="ti-txt">Paiement sécurisé</span></div>
+    <div class="ti"><span class="ti-ico">🚚</span><span class="ti-txt">Livraison Abidjan & International</span></div>
+    <div class="ti"><span class="ti-ico">📱</span><span class="ti-txt">Mobile Money</span></div>
+    <div class="ti"><span class="ti-ico">💬</span><span class="ti-txt">WhatsApp : 05 54 58 36 87</span></div>
+    <div class="ti"><span class="ti-ico">⭐</span><span class="ti-txt">+500 clientes satisfaites</span></div>
+  </div>
+</div>
+
+<!-- DUAL MODE -->
+<div class="dual">
+  <div class="dcard" onclick="location.href='#shop'">
+    <div class="dcard-bg">🌙</div>
+    <div class="dcard-ov"></div>
+    <div class="dcard-body">
+      <span class="dcard-tag">✨ Vente au détail</span>
+      <div class="dcard-title">Acheter pour moi</div>
+      <p class="dcard-desc">Nuisettes, robes et t-shirts élégants. Livraison rapide, paiement Mobile Money.</p>
+      <button class="btn btn-gold">Découvrir la collection →</button>
+    </div>
+  </div>
+  <div class="dcard" onclick="location.href='#gros'">
+    <div class="dcard-bg">📦</div>
+    <div class="dcard-ov"></div>
+    <div class="dcard-body">
+      <span class="dcard-tag">💼 Pour revendeurs</span>
+      <div class="dcard-title">Acheter en gros</div>
+      <p class="dcard-desc">Forte marge, forte demande. Revendez nos nuisettes facilement.</p>
+      <button class="btn btn-out" style="color:#fff;border-color:rgba(255,255,255,.28)">Voir les tarifs →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="feat-wrap" id="nuisettes">
+  <div class="feat-grid">
+    <div class="feat-img reval">
+      <div class="feat-tag">★ Best Seller</div>
+      <div class="feat-img-inner" id="featVisual">🌙</div>
+    </div>
+    <div class="reval d2">
+      <div class="sec-label">Notre pièce maîtresse</div>
+      <h2 class="sec-title lt">L'élégance<br><em>réinventée</em></h2>
+      <p class="sec-sub lt" style="text-align:left;margin-top:14px;margin-bottom:28px">Nos nuisettes allient la sensualité maîtrisée à l'élégance raffinée. Conçues pour la femme moderne qui assume sa beauté avec classe et confiance.</p>
+      <div class="feat-stats">
+        <div class="fstat"><div class="fstat-n">500+</div><div class="fstat-l">Clientes ravies</div></div>
+        <div class="fstat"><div class="fstat-n">12+</div><div class="fstat-l">Modèles exclusifs</div></div>
+        <div class="fstat"><div class="fstat-n">4.9★</div><div class="fstat-l">Note moyenne</div></div>
+        <div class="fstat"><div class="fstat-n">48h</div><div class="fstat-l">Livraison Abidjan</div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px">
+        <button class="btn btn-gold btn-lg" onclick="setFilter('nuisette')">Voir toutes les nuisettes →</button>
+        <a href="https://wa.me/2250554583687?text=Bonjour%20!%20Je%20veux%20une%20nuisette." class="btn btn-wa" target="_blank" rel="noopener">💬 Commander</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH + SHOP -->
+<div id="shop">
+  <div class="search-wrap">
+    <div class="search-box">
+      <input class="search-inp" id="searchInp" type="text" placeholder="🔍  Rechercher un produit..." oninput="doSearch(this.value)" autocomplete="off">
+      <button class="search-ico" onclick="doSearch(document.getElementById('searchInp').value)">🔍</button>
+    </div>
+    <div class="filter-chips">
+      <select class="chip" id="priceF" onchange="applyFilters()">
+        <option value="">💰 Tous les prix</option>
+        <option value="0-10000">Moins de 10 000</option>
+        <option value="10000-20000">10 000 – 20 000</option>
+        <option value="20000-50000">20 000 – 50 000</option>
+        <option value="50000+">Plus de 50 000</option>
+      </select>
+      <select class="chip" id="sizeF" onchange="applyFilters()">
+        <option value="">📏 Taille</option>
+        <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+      </select>
+      <select class="chip" id="colorF" onchange="applyFilters()">
+        <option value="">🎨 Couleur</option>
+        <option>Noir</option><option>Blanc</option><option>Rose</option><option>Rouge</option><option>Doré</option><option>Beige</option>
+      </select>
+    </div>
+  </div>
+  <section class="sec sec-cream">
+    <div class="sec-head reval">
+      <div class="sec-label">Boutique</div>
+      <h2 class="sec-title">Nos <em>créations</em></h2>
+      <p class="sec-sub cx">Des pièces sélectionnées avec soin pour sublimer chaque moment</p>
+    </div>
+    <div class="filter-tabs reval" id="ftabs">
+      <button class="ftab on" data-f="all" onclick="ftClick(this,'all')">Tout voir</button>
+      <button class="ftab" data-f="nuisette" onclick="ftClick(this,'nuisette')">🌙 Nuisettes</button>
+      <button class="ftab" data-f="robe" onclick="ftClick(this,'robe')">👗 Robes</button>
+      <button class="ftab" data-f="tshirt" onclick="ftClick(this,'tshirt')">👕 T-shirts</button>
+      <button class="ftab" data-f="promo" onclick="ftClick(this,'promo')">🏷️ Promos</button>
+      <button class="ftab" data-f="new" onclick="ftClick(this,'new')">✨ Nouveautés</button>
+    </div>
+    <div class="pgrid" id="prodGrid"></div>
+    <p id="searchInfo" style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);display:none"></p>
+  </section>
+</div>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner reval" id="promoBanner">
+  <div class="promo-grid">
+    <div>
+      <div class="sec-label" style="color:rgba(0,0,0,.4);margin-bottom:8px" id="promoLbl">Offre Limitée · Collection Printemps</div>
+      <h2 class="promo-title"><span id="promoMain">Jusqu'à</span><strong id="promoStrong">-30% sur les Nuisettes</strong></h2>
+      <div class="offer-tags" id="offerTags">
+        <div class="offer-tag">🎁 2 achetés = 1 offert</div>
+        <div class="offer-tag">Code : <strong id="promoCodeDisp">KING30</strong></div>
+      </div>
+      <div class="countdown">
+        <div class="cd"><span class="cd-n" id="cdH">00</span><span class="cd-l">H</span></div>
+        <div class="cd"><span class="cd-n" id="cdM">00</span><span class="cd-l">Min</span></div>
+        <div class="cd"><span class="cd-n" id="cdS">00</span><span class="cd-l">Sec</span></div>
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-ink btn-lg" onclick="setFilter('promo');document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Profiter de l'offre →</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHOLESALE -->
+<section class="wh-wrap" id="gros">
+  <div class="sec-head">
+    <div class="sec-label" style="color:rgba(201,162,74,.5)">Pour Revendeurs</div>
+    <h2 class="sec-title lt" id="whTitle">Achetez en gros et<br><em>revendez facilement</em></h2>
+    <p class="sec-sub lt cx" id="whSub" style="margin-top:14px">Nos nuisettes sont très demandées. Forte marge, livraison rapide, support dédié.</p>
+  </div>
+  <div class="wh-grid">
+    <div>
+      <div id="whPoints">
+        <div class="wh-point"><div class="wh-point-ico">🔥</div><div><div class="wh-point-name">Forte demande</div><div class="wh-point-txt">Nos nuisettes se vendent tous les jours. Un produit recherché activement.</div></div></div>
+        <div class="wh-point"><div class="wh-point-ico">💰</div><div><div class="wh-point-name">Forte marge bénéficiaire</div><div class="wh-point-txt">Revendez à votre prix et réalisez jusqu'à 50% de marge sur chaque pièce.</div></div></div>
+        <div class="wh-point"><div class="wh-point-ico">🚚</div><div><div class="wh-point-name">Livraison rapide</div><div class="wh-point-txt">48h à Abidjan, 5–7 jours pour les villes nationales et internationales.</div></div></div>
+        <div class="wh-point"><div class="wh-point-ico">💬</div><div><div class="wh-point-name">Support WhatsApp dédié</div><div class="wh-point-txt">Accompagnement personnalisé pour développer votre activité de revente.</div></div></div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:rgba(201,162,74,.07);border:1px solid rgba(201,162,74,.18);border-radius:var(--r8)">
+        <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Conditions</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.7" id="whCond">✅ Minimum : <strong style="color:var(--gold)">12 pièces</strong><br>✅ Livraison assurée partout en Côte d'Ivoire<br>✅ Paiement Mobile Money ou à la livraison</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Grille tarifaire</div>
+      <div id="whTiers">
+        <div class="tier"><div class="tier-qty">12 <span>pièces</span></div><div class="tier-price"><div class="tier-unit">14 000 FCFA<span style="font-size:11px;color:rgba(255,255,255,.3);font-weight:400">/pce</span></div><div class="tier-total">= 168 000 FCFA</div></div></div>
+        <div class="tier best"><div class="tier-best-tag">⭐ Meilleur</div><div class="tier-qty">50 <span>pièces</span></div><div class="tier-price"><div class="tier-unit">13 500 FCFA<span style="font-size:11px;color:rgba(255,255,255,.3);font-weight:400">/pce</span></div><div class="tier-total">= 675 000 FCFA</div></div></div>
+        <div class="tier"><div class="tier-qty">100 <span>pièces</span></div><div class="tier-price"><div class="tier-unit">13 000 FCFA<span style="font-size:11px;color:rgba(255,255,255,.3);font-weight:400">/pce</span></div><div class="tier-total">= 1 300 000 FCFA</div></div></div>
+      </div>
+      <div class="wh-video" id="whVideo">
+        <div class="wh-video-ph" id="whVideoPh">
+          <div class="wh-video-ph-ico">▶️</div>
+          <div style="font-size:12px;margin-top:5px">Vidéo produits grossiste</div>
+          <div style="font-size:10px;margin-top:3px;opacity:.5">Ajoutez depuis l'admin</div>
+        </div>
+      </div>
+      <a href="https://wa.me/2250554583687?text=Bonjour%20!%20Je%20veux%20acheter%20en%20gros%20vos%20nuisettes." class="btn btn-wa btn-full btn-lg" target="_blank" rel="noopener" style="margin-top:4px">
+        💬 Je veux acheter en gros
+      </a>
+      <div style="font-size:11px;color:rgba(255,255,255,.25);text-align:center;margin-top:10px">Réponse sous 1h · Lun–Sam 8h–20h</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="temoignages">
+  <div class="sec-head reval">
+    <div class="sec-label">Avis clients</div>
+    <h2 class="sec-title">Ce qu'elles <em>disent</em></h2>
+    <p class="sec-sub cx">Plus de 500 clientes satisfaites à travers l'Afrique</p>
+  </div>
+  <div class="tgrid" id="testiGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-grid" id="about">
+  <div class="about-vis"><span style="position:relative;z-index:2">👑</span></div>
+  <div class="about-body">
+    <div class="sec-label" style="margin-bottom:10px">Notre Histoire</div>
+    <h2 class="sec-title">À propos de<br><em>Mr King Shop</em></h2>
+    <p style="margin-top:14px;font-size:14px;line-height:1.9;color:var(--muted)">Née de la passion pour la mode féminine, Mr King Shop croit que chaque femme mérite de se sentir belle et confiante — sans se ruiner. Nous sélectionnons des pièces qui subliment la femme africaine moderne.</p>
+    <div style="margin-top:22px">
+      <div class="aval"><div class="aval-ico">✨</div><div><div class="aval-name">Élégance accessible</div><div class="aval-txt">Du luxe à portée de main pour toutes.</div></div></div>
+      <div class="aval"><div class="aval-ico">🌍</div><div><div class="aval-name">Ancrage africain</div><div class="aval-txt">Livraison partout en CI et à l'international.</div></div></div>
+      <div class="aval"><div class="aval-ico">📱</div><div><div class="aval-name">Contact direct</div><div class="aval-txt"><a href="https://wa.me/2250554583687" style="color:var(--gold);font-weight:700">05 54 58 36 87</a> — Réponse rapide</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<div style="background:var(--ink2);padding:72px 4%">
+  <div class="sec-head">
+    <div class="sec-label" style="color:rgba(255,255,255,.35)">Paiements</div>
+    <h2 class="sec-title lt">Modes de <em>paiement</em></h2>
+    <p class="sec-sub lt cx" style="margin-top:10px">Simple, rapide, sécurisé</p>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-card"><div class="pay-ico">🟠</div><div class="pay-brand">Orange Money</div><div class="pay-num cOR">07 88 63 18 28</div><div class="pay-note">Transfert instantané</div></div>
+    <div class="pay-card"><div class="pay-ico">📱</div><div class="pay-brand">MTN Money</div><div class="pay-num cMT">05 54 58 36 87</div><div class="pay-note">Transfert instantané</div></div>
+    <div class="pay-card"><div class="pay-ico">🌊</div><div class="pay-brand">Wave</div><div class="pay-num cWV">05 54 58 36 87</div><div class="pay-note">Transfert instantané</div></div>
+  </div>
+  <div class="pay-delivery"><div class="pay-del-ico">🚪</div><div><div class="pay-del-name">Paiement à la livraison</div><div class="pay-del-txt">Payez en espèces au livreur. Disponible à Abidjan. Délai 24–48h.</div></div></div>
+  <div style="text-align:center;margin-top:24px">
+    <a href="https://wa.me/2250554583687?text=Bonjour%20!%20Je%20voudrais%20commander." class="btn btn-wa btn-lg" target="_blank" rel="noopener">💬 Commander via WhatsApp — 05 54 58 36 87</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="sec sec-cream" id="faq">
+  <div class="sec-head reval">
+    <div class="sec-label">Aide</div>
+    <h2 class="sec-title">Questions <em>fréquentes</em></h2>
+  </div>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<!-- SOCIALS -->
+<div style="background:var(--ink);padding:56px 4%">
+  <div class="sec-head">
+    <div class="sec-label" style="color:rgba(255,255,255,.3)">Retrouvez-nous</div>
+    <h2 class="sec-title lt">Nos <em>réseaux sociaux</em></h2>
+  </div>
+  <div class="soc-grid">
+    <a href="https://www.instagram.com/mrkingshop7" target="_blank" class="soc-card" rel="noopener"><span class="soc-ico">📸</span><div><div class="soc-name">Instagram</div><div class="soc-handle">@mrkingshop7</div></div></a>
+    <a href="https://www.facebook.com/profile.php?id=61572357371303" target="_blank" class="soc-card" rel="noopener"><span class="soc-ico">📘</span><div><div class="soc-name">Facebook</div><div class="soc-handle">Mr King Shop</div></div></a>
+    <a href="https://www.tiktok.com/@mr_king_shop" target="_blank" class="soc-card" rel="noopener"><span class="soc-ico">🎵</span><div><div class="soc-name">TikTok</div><div class="soc-handle">@mr_king_shop</div></div></a>
+    <a href="https://wa.me/2250554583687" target="_blank" class="soc-card" rel="noopener"><span class="soc-ico">💬</span><div><div class="soc-name">WhatsApp</div><div class="soc-handle">05 54 58 36 87</div></div></a>
+    <a href="mailto:mrkingshop0@gmail.com" class="soc-card"><span class="soc-ico">📧</span><div><div class="soc-name">Email</div><div class="soc-handle">mrkingshop0@gmail.com</div></div></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo" style="margin-bottom:2px"><div class="logo-ring">K</div><span class="logo-name">Mr <b>King</b> Shop</span></div>
+      <p class="foot-desc">La boutique mode premium pour la femme moderne. Nuisettes, robes et t-shirts livrés en Côte d'Ivoire et à l'international.</p>
+      <div class="foot-socs">
+        <a href="https://www.instagram.com/mrkingshop7" target="_blank" class="fsoc">📸</a>
+        <a href="https://www.facebook.com/profile.php?id=61572357371303" target="_blank" class="fsoc">📘</a>
+        <a href="https://www.tiktok.com/@mr_king_shop" target="_blank" class="fsoc">🎵</a>
+        <a href="https://wa.me/2250554583687" target="_blank" class="fsoc">💬</a>
+        <a href="mailto:mrkingshop0@gmail.com" class="fsoc">📧</a>
+      </div>
+    </div>
+    <div><div class="foot-title">Collections</div><ul class="foot-links"><li><a href="javascript:void(0)" onclick="setFilter('nuisette')">Nuisettes</a></li><li><a href="javascript:void(0)" onclick="setFilter('robe')">Robes</a></li><li><a href="javascript:void(0)" onclick="setFilter('tshirt')">T-shirts</a></li><li><a href="javascript:void(0)" onclick="setFilter('promo')">Promotions</a></li><li><a href="javascript:void(0)" onclick="setFilter('new')">Nouveautés</a></li></ul></div>
+    <div><div class="foot-title">Infos</div><ul class="foot-links"><li><a href="#about">À propos</a></li><li><a href="#gros">Vente en gros</a></li><li><a href="#faq">Livraison & Retours</a></li><li><a href="javascript:void(0)" onclick="openAdmLogin()">⚙️ Admin</a></li></ul></div>
+    <div><div class="foot-title">Contact</div><ul class="foot-links"><li><a href="https://wa.me/2250554583687" target="_blank">💬 05 54 58 36 87</a></li><li><a href="mailto:mrkingshop0@gmail.com">📧 mrkingshop0@gmail.com</a></li><li><a href="https://www.instagram.com/mrkingshop7" target="_blank">📸 @mrkingshop7</a></li><li><a href="#">📍 Abidjan, Côte d'Ivoire</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><span class="foot-copy">© 2025 <b>Mr King Shop</b> — Tous droits réservés</span><span class="foot-copy">Fait avec ♥ en <b>Côte d'Ivoire</b></span></div>
+</footer>
+
+<!-- ━━━━━ CART DRAWER ━━━━━ -->
+<div class="drawer-bg" id="drawerBg" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="dr-head"><h2 class="dr-title">Mon Panier</h2><button class="dr-close" onclick="closeCart()">✕</button></div>
+  <div class="dr-body" id="cartBody"><div class="cart-empty-st"><div style="font-size:52px;margin-bottom:12px">🛍️</div><p style="font-size:14px;color:var(--muted)">Votre panier est vide.<br>Découvrez nos collections !</p></div></div>
+  <div class="dr-foot" id="cartFoot" style="display:none">
+    <div class="dr-tot"><span class="dr-tot-lbl">Total</span><span class="dr-tot-amt" id="cartTot">0 FCFA</span></div>
+    <div class="dr-btns">
+      <button class="btn btn-ink btn-full" style="padding:14px" onclick="openCheckout()">Commander maintenant →</button>
+      <button class="btn btn-wa btn-full" style="padding:12px" onclick="orderWA()">💬 Commander via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━ PRODUCT MODAL ━━━━━ -->
+<div class="overlay" id="pmOverlay" onclick="closePM(event)">
+  <div class="prod-modal" id="pmBox">
+    <div class="pm-img" id="pmImg"></div>
+    <div class="pm-body">
+      <div class="pm-cat" id="pmCat"></div>
+      <h2 class="pm-name" id="pmName"></h2>
+      <div class="pm-price" id="pmPrice"></div>
+      <p class="pm-desc" id="pmDesc"></p>
+      <span class="sz-label">Choisir une taille</span>
+      <div class="sz-row" id="szRow"></div>
+      <div class="pm-btns">
+        <button class="btn btn-gold btn-full" id="pmAddBtn" style="padding:14px">Ajouter au panier</button>
+        <a href="#" class="btn btn-wa btn-full" id="pmWABtn" target="_blank" rel="noopener" style="padding:12px;text-decoration:none">💬 Commander via WhatsApp</a>
+        <button class="btn btn-cream btn-full" style="padding:11px" onclick="closePM()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━ CHECKOUT MODAL ━━━━━ -->
+<div class="overlay" id="chkOverlay" onclick="closeChk(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="mh"><h2 class="mh-title">Finaliser la commande</h2><button class="dr-close" onclick="closeChk()">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Nom complet *</label><input type="text" class="fi" id="cN" placeholder="Ex : Aminata Koné"></div>
+      <div class="f2">
+        <div class="fg"><label class="fl">Téléphone *</label><input type="tel" class="fi" id="cP" placeholder="+225 05 54 58 36 87"></div>
+        <div class="fg"><label class="fl">Ville *</label><input type="text" class="fi" id="cC" placeholder="Abidjan"></div>
+      </div>
+      <div class="fg"><label class="fl">Adresse *</label><input type="text" class="fi" id="cA" placeholder="Commune, quartier, rue..."></div>
+      <div class="fg">
+        <label class="fl">Mode de paiement *</label>
+        <div class="pay-opts">
+          <label class="popt on" onclick="selPay(this)"><input type="radio" name="pay" value="orange" checked><span class="popt-ico">🟠</span><div class="popt-info"><div class="popt-name">Orange Money</div><div class="popt-num">07 88 63 18 28</div></div></label>
+          <label class="popt" onclick="selPay(this)"><input type="radio" name="pay" value="mtn"><span class="popt-ico">📱</span><div class="popt-info"><div class="popt-name">MTN Money</div><div class="popt-num">05 54 58 36 87</div></div></label>
+          <label class="popt" onclick="selPay(this)"><input type="radio" name="pay" value="wave"><span class="popt-ico">🌊</span><div class="popt-info"><div class="popt-name">Wave</div><div class="popt-num">05 54 58 36 87</div></div></label>
+          <label class="popt" onclick="selPay(this)"><input type="radio" name="pay" value="livraison"><span class="popt-ico">🚪</span><div class="popt-info"><div class="popt-name">Paiement à la livraison</div><div class="popt-num">Abidjan uniquement</div></div></label>
+        </div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-gold btn-full btn-lg" onclick="submitOrder()">✓ Confirmer ma commande</button></div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="overlay" id="sucOverlay">
+  <div class="modal-box">
+    <div class="success-box">
+      <span class="success-ico">👑</span>
+      <h2 class="success-h">Commande confirmée !</h2>
+      <p class="success-p">Merci pour votre commande.<br>Notre équipe vous contactera sous peu.<br><br><strong>Livraison estimée : 24–48h à Abidjan</strong></p>
+      <button class="btn btn-ink btn-lg" onclick="closeSuc()">Continuer mes achats</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━━━ ADMIN LOGIN ━━━━━ -->
+<div class="adm-login" id="admLogin">
+  <div class="adm-login-card">
+    <div class="adm-login-logo"><div class="logo-ring" style="margin:0 auto;width:48px;height:48px;font-size:20px">K</div></div>
+    <h2 class="adm-h2">Espace Admin</h2>
+    <p class="adm-sub">Connexion sécurisée</p>
+    <input type="text" class="adm-inp" id="admU" placeholder="Identifiant" autocomplete="username">
+    <input type="password" class="adm-inp" id="admPw" placeholder="Mot de passe" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="adm-err" id="admErr"></div>
+    <button class="btn btn-gold btn-full btn-lg" onclick="doLogin()">Se connecter →</button>
+    <button class="btn btn-out btn-full" style="margin-top:8px;padding:13px;color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.1)" onclick="closeAdmLogin()">Annuler</button>
+    <p class="adm-hint">ID : <b>admin</b> · Mot de passe : <b>kingshop2025</b><br><small>Modifiables dans Paramètres</small></p>
+  </div>
+</div>
+
+<!-- ━━━━━ ADMIN PANEL ━━━━━ -->
+<div class="adm-panel" id="admPanel">
+  <div class="adm-top">
+    <div class="adm-top-l">
+      <div class="logo-ring">K</div>
+      <span class="logo-name">Mr <b>King</b> Shop</span>
+      <span class="adm-badge">Admin</span>
+    </div>
+    <button class="adm-exit" onclick="closeAdm()">← Retour au site</button>
+  </div>
+  <div class="adm-body">
+    <!-- SIDEBAR (desktop) -->
+    <nav class="adm-sb" id="admSb">
+      <div class="adm-sb-group">
+        <div class="adm-sb-sep">Tableau de bord</div>
+        <a class="on" onclick="aPage('dash',this)"><span class="ico">📊</span> Vue d'ensemble</a>
+        <a onclick="aPage('guide',this)"><span class="ico">📘</span> Guide d'utilisation</a>
+      </div>
+      <div class="adm-sb-group">
+        <div class="adm-sb-sep">Catalogue</div>
+        <a onclick="aPage('prods',this)"><span class="ico">📦</span> Mes produits</a>
+        <a onclick="aPage('addprod',this)"><span class="ico">➕</span> Ajouter un produit</a>
+      </div>
+      <div class="adm-sb-group">
+        <div class="adm-sb-sep">Marketing</div>
+        <a onclick="aPage('promo',this)"><span class="ico">🏷️</span> Promotions</a>
+        <a onclick="aPage('wh',this)"><span class="ico">💼</span> Section Grossiste</a>
+        <a onclick="aPage('testis',this)"><span class="ico">⭐</span> Témoignages</a>
+        <a onclick="aPage('faqs',this)"><span class="ico">❓</span> FAQ</a>
+      </div>
+      <div class="adm-sb-group">
+        <div class="adm-sb-sep">Gestion</div>
+        <a onclick="aPage('orders',this)"><span class="ico">🛍️</span> Commandes</a>
+        <a onclick="aPage('settings',this)"><span class="ico">⚙️</span> Paramètres</a>
+      </div>
+    </nav>
+    <!-- MAIN -->
+    <main class="adm-main">
+
+      <!-- DASHBOARD -->
+      <div class="apage on" id="page-dash">
+        <div class="stat-row" id="statRow"></div>
+        <div class="acard">
+          <div class="acard-title">Bienvenue 👑 <span style="font-size:14px;font-weight:400;font-family:var(--fb)">Guide rapide</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+            <div style="background:rgba(201,162,74,.07);border:1.5px solid rgba(201,162,74,.2);border-radius:var(--r8);padding:18px;cursor:pointer" onclick="aPage('addprod',null)">
+              <div style="font-size:28px;margin-bottom:8px">➕</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px">Ajouter un produit</div>
+              <div style="font-size:12px;color:var(--muted)">Moins de 30 secondes</div>
+            </div>
+            <div style="background:rgba(201,162,74,.07);border:1.5px solid rgba(201,162,74,.2);border-radius:var(--r8);padding:18px;cursor:pointer" onclick="aPage('prods',null)">
+              <div style="font-size:28px;margin-bottom:8px">📦</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px">Gérer les produits</div>
+              <div style="font-size:12px;color:var(--muted)">Modifier prix, images</div>
+            </div>
+            <div style="background:rgba(201,162,74,.07);border:1.5px solid rgba(201,162,74,.2);border-radius:var(--r8);padding:18px;cursor:pointer" onclick="aPage('promo',null)">
+              <div style="font-size:28px;margin-bottom:8px">🏷️</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px">Créer une promo</div>
+              <div style="font-size:12px;color:var(--muted)">Réductions, offres</div>
+            </div>
+            <div style="background:rgba(201,162,74,.07);border:1.5px solid rgba(201,162,74,.2);border-radius:var(--r8);padding:18px;cursor:pointer" onclick="aPage('orders',null)">
+              <div style="font-size:28px;margin-bottom:8px">🛍️</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px">Voir commandes</div>
+              <div style="font-size:12px;color:var(--muted)">Historique clients</div>
+            </div>
+            <div style="background:rgba(201,162,74,.07);border:1.5px solid rgba(201,162,74,.2);border-radius:var(--r8);padding:18px;cursor:pointer" onclick="aPage('guide',null)">
+              <div style="font-size:28px;margin-bottom:8px">📘</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px">Guide d'utilisation</div>
+              <div style="font-size:12px;color:var(--muted)">Comment gérer le site</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUIDE -->
+      <div class="apage" id="page-guide">
+        <div class="acard" style="max-width:780px">
+          <div class="acard-title">📘 Guide d'utilisation complet</div>
+          <div class="guide-wrap">
+            <div style="font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:24px;padding:14px;background:rgba(201,162,74,.07);border:1px solid rgba(201,162,74,.2);border-radius:var(--r8)">Ce guide vous explique comment gérer votre boutique Mr King Shop de A à Z — sans aucune compétence technique. Lisez-le une fois, et vous pourrez tout faire depuis votre téléphone ! 📱</div>
+            <div class="guide-step"><div class="guide-num">1</div><div><div class="guide-step-title">➕ Ajouter un produit (30 secondes)</div><div class="guide-step-txt">Cliquez sur <strong>"Ajouter un produit"</strong> dans le menu. Remplissez : Nom du produit, Prix de vente, et ajoutez une photo. C'est tout pour le mode rapide ! Vous pouvez aussi ajouter une description, des tailles et marquer comme "Nouveauté" ou "Promotion".</div></div></div>
+            <div class="guide-step"><div class="guide-num">2</div><div><div class="guide-step-title">📸 Ajouter / changer une photo</div><div class="guide-step-txt">Dans la section "Ajouter produit" ou "Modifier", cliquez sur la zone photo. Sur téléphone, votre galerie s'ouvre. Choisissez votre photo → elle s'affiche automatiquement. La photo est stockée localement sur votre appareil.</div></div></div>
+            <div class="guide-step"><div class="guide-num">3</div><div><div class="guide-step-title">✏️ Modifier un produit</div><div class="guide-step-txt">Dans "Mes produits", trouvez le produit à modifier. Cliquez sur "✏️ Modifier". Changez ce que vous voulez : nom, prix, photo, description. Cliquez "Enregistrer". Les modifications sont visibles instantanément sur le site.</div></div></div>
+            <div class="guide-step"><div class="guide-num">4</div><div><div class="guide-step-title">💳 Recevoir les paiements</div><div class="guide-step-txt">Le client choisit Orange Money, MTN Money ou Wave lors de la commande. Il vous transfère le montant directement sur votre numéro. Les numéros sont déjà configurés : Orange 07 88 63 18 28 — MTN/Wave 05 54 58 36 87. Pour les commandes WhatsApp, vous recevez un message automatique avec les détails.</div></div></div>
+            <div class="guide-step"><div class="guide-num">5</div><div><div class="guide-step-title">🛍️ Gérer les commandes</div><div class="guide-step-txt">Les commandes du formulaire apparaissent dans "Commandes". Les commandes WhatsApp arrivent directement sur le 05 54 58 36 87. Notez le nom du client, sa commande et confirmez par WhatsApp. Pour le grossiste : envoyez les tarifs et confirmez les détails.</div></div></div>
+            <div class="guide-step"><div class="guide-num">6</div><div><div class="guide-step-title">🏷️ Créer une promotion</div><div class="guide-step-txt">Dans "Promotions", activez la bannière. Tapez votre texte (ex: "-20% ce weekend"), un code promo, et une date de fin pour le compte à rebours. Sur les produits, activez le bouton "Promotion" et mettez un prix original pour afficher la réduction automatiquement.</div></div></div>
+            <div class="guide-step"><div class="guide-num">7</div><div><div class="guide-step-title">💼 Gérer le grossiste</div><div class="guide-step-txt">Dans "Section Grossiste", modifiez les prix et quantités des paliers. Mettez un lien vidéo YouTube pour montrer vos produits. Quand un grossiste vous contacte via WhatsApp, confirmez les quantités et le mode de livraison.</div></div></div>
+            <div class="guide-tip"><div class="guide-tip-ico">💡</div><div class="guide-tip-txt"><strong>Conseil important :</strong> Votre site fonctionne avec le stockage de votre navigateur. Pour ne pas perdre vos données, utilisez toujours le même navigateur sur le même appareil. Si vous changez de téléphone, exportez vos produits d'abord.</div></div>
+            <div class="guide-tip" style="margin-top:8px;background:rgba(39,174,96,.08);border-color:rgba(39,174,96,.2)"><div class="guide-tip-ico">✅</div><div class="guide-tip-txt"><strong>Pour passer à la vitesse supérieure</strong>, hébergez ce fichier HTML sur Netlify Drop (netlify.com/drop) — gratuit, permanent, accessible partout. Glissez-déposez le fichier et partagez le lien.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS LIST -->
+      <div class="apage" id="page-prods">
+        <div class="acard">
+          <div class="acard-title">📦 Mes produits <button class="ab" onclick="aPage('addprod',null)">➕ Ajouter</button></div>
+          <div style="overflow-x:auto">
+            <table class="ptable"><thead><tr><th>Photo</th><th>Nom</th><th>Cat.</th><th>Prix</th><th>Stock</th><th>Statuts</th><th>Actions</th></tr></thead>
+            <tbody id="prodTbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD / EDIT PRODUCT -->
+      <div class="apage" id="page-addprod">
+        <div class="acard">
+          <div class="acard-title" id="formTitle">➕ Ajouter un produit</div>
+          <input type="hidden" id="editId">
+          <!-- QUICK ADD MODE -->
+          <div class="quick-add" id="quickAddSection">
+            <div class="quick-add-title">⚡ Mode rapide — <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted)">Remplissez juste ces 3 champs pour ajouter en 30 secondes</span></div>
+            <div>
+              <label class="al">Nom du produit *</label>
+              <input type="text" class="af" id="fNm" placeholder="Ex : Nuisette Céleste" oninput="syncName()">
+            </div>
+            <div>
+              <label class="al">Prix (FCFA) *</label>
+              <input type="number" class="af" id="fPr" placeholder="12500" min="0">
+            </div>
+            <div>
+              <label class="al">Stock</label>
+              <input type="number" class="af" id="fSt" placeholder="10" min="0">
+            </div>
+            <div>
+              <button class="ab btn-full" style="height:100%;min-height:44px" onclick="saveQuickProd()">⚡ Ajouter rapidement</button>
+            </div>
+          </div>
+          <!-- DETAILS TOGGLE -->
+          <button class="btn btn-cream btn-full" style="margin-bottom:16px;font-size:11px" onclick="toggleDetails(this)">⬇️ Afficher les options détaillées (photo, description, tailles...)</button>
+          <!-- DETAILS -->
+          <div id="detailsSection" style="display:none">
+            <div class="img-drop" onclick="document.getElementById('imgInp').click()">
+              <input type="file" id="imgInp" accept="image/*" onchange="handleImg(event)">
+              <img src="" class="img-preview" id="imgPrev">
+              <div id="imgPh"><div class="img-drop-ico">📷</div><div class="img-drop-txt"><strong>Cliquer pour ajouter une photo</strong></div><div class="img-drop-sub">JPG, PNG, WEBP · Depuis téléphone ou ordinateur</div></div>
+            </div>
+            <div class="af-row">
+              <div class="af-g"><label class="al">Catégorie</label><select class="af" id="fCt"><option value="nuisette">🌙 Nuisette</option><option value="robe">👗 Robe</option><option value="tshirt">👕 T-shirt</option></select></div>
+              <div class="af-g"><label class="al">Emoji (si pas de photo)</label><input type="text" class="af" id="fEm" placeholder="🌙  👗  👕"></div>
+            </div>
+            <div class="af-row">
+              <div class="af-g"><label class="al">Prix original (pour afficher -X%)</label><input type="number" class="af" id="fOr" placeholder="16000"></div>
+              <div class="af-g"><label class="al">Tailles (séparées par virgule)</label><input type="text" class="af" id="fSz" placeholder="XS,S,M,L,XL"></div>
+            </div>
+            <div class="af-row">
+              <div class="af-g"><label class="al">Couleur(s)</label><input type="text" class="af" id="fCl" placeholder="Noir, Rose..."></div>
+              <div></div>
+            </div>
+            <div class="af-g"><label class="al">Description</label><textarea class="af af-ta" id="fDs" placeholder="Matière, coupe, style, occasions..."></textarea></div>
+            <div class="tog-row">
+              <div class="tog-item"><button class="tog" id="tNew" onclick="this.classList.toggle('on')"></button><label class="tog-lbl">✨ Nouveauté</label></div>
+              <div class="tog-item"><button class="tog" id="tPro" onclick="this.classList.toggle('on')"></button><label class="tog-lbl">🏷️ Promotion</label></div>
+              <div class="tog-item"><button class="tog" id="tHot" onclick="this.classList.toggle('on')"></button><label class="tog-lbl">🔥 Tendance</label></div>
+            </div>
+          </div>
+          <div class="ab-row">
+            <button class="ab" onclick="saveProd()" id="saveBtn">✓ Enregistrer le produit</button>
+            <button class="ab ab-out" onclick="cancelEdit()" id="cancelBtn" style="display:none">✕ Annuler</button>
+          </div>
+          <div class="adm-note" style="margin-top:14px">💡 <strong>Mode rapide :</strong> Remplissez Nom + Prix + Stock puis cliquez "Ajouter rapidement". Vous pourrez modifier les détails (photo, description) plus tard depuis "Mes produits".</div>
+        </div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="apage" id="page-promo">
+        <div class="acard">
+          <div class="acard-title">🏷️ Promotions</div>
+          <div class="tog-item" style="margin-bottom:18px"><button class="tog" id="promoTog" onclick="this.classList.toggle('on')"></button><label class="tog-lbl">Activer la bannière promotionnelle</label></div>
+          <div class="af-row">
+            <div class="af-g"><label class="al">Texte principal</label><input type="text" class="af" id="prTxt" placeholder="Jusqu'à"></div>
+            <div class="af-g"><label class="al">Texte fort (en gras)</label><input type="text" class="af" id="prStr" placeholder="-30% sur les Nuisettes"></div>
+          </div>
+          <div class="af-row">
+            <div class="af-g"><label class="al">Code promo à afficher</label><input type="text" class="af" id="prCode" placeholder="KING30"></div>
+            <div class="af-g"><label class="al">Date de fin (compte à rebours)</label><input type="datetime-local" class="af" id="prEnd"></div>
+          </div>
+          <div class="af-g"><label class="al">Offres spéciales (une par ligne)</label><textarea class="af af-ta" id="prOffers" placeholder="2 achetés = 1 offert&#10;Livraison gratuite dès 25 000 FCFA"></textarea></div>
+          <button class="ab" onclick="savePromo()">✓ Enregistrer</button>
+        </div>
+      </div>
+
+      <!-- WHOLESALE -->
+      <div class="apage" id="page-wh">
+        <div class="acard">
+          <div class="acard-title">💼 Section Grossiste</div>
+          <div class="af-g"><label class="al">Titre principal</label><input type="text" class="af" id="wTit" placeholder="Achetez en gros et revendez facilement"></div>
+          <div class="af-g"><label class="al">Sous-titre</label><input type="text" class="af" id="wSub" placeholder="Nos nuisettes sont très demandées..."></div>
+          <div class="af-g"><label class="al">Conditions d'accès</label><textarea class="af af-ta" id="wCond" placeholder="✅ Minimum : 12 pièces&#10;✅ Livraison assurée..."></textarea></div>
+          <div class="af-g"><label class="al">URL vidéo YouTube (optionnel)</label><input type="text" class="af" id="wVid" placeholder="https://www.youtube.com/embed/XXXX"><p style="font-size:11px;color:var(--muted);margin-top:5px">YouTube → Partager → Intégrer → copier l'URL "embed"</p></div>
+          <div style="margin-bottom:16px">
+            <div class="al" style="margin-bottom:10px">Grille tarifaire (3 paliers)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+              <div class="af-g"><label class="al">Palier 1 — Quantité</label><input type="number" class="af" id="t1q" placeholder="12"></div>
+              <div class="af-g"><label class="al">Prix unitaire (FCFA)</label><input type="number" class="af" id="t1p" placeholder="14000"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+              <div class="af-g"><label class="al">Palier 2 — Quantité</label><input type="number" class="af" id="t2q" placeholder="50"></div>
+              <div class="af-g"><label class="al">Prix unitaire (FCFA)</label><input type="number" class="af" id="t2p" placeholder="13500"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="af-g"><label class="al">Palier 3 — Quantité</label><input type="number" class="af" id="t3q" placeholder="100"></div>
+              <div class="af-g"><label class="al">Prix unitaire (FCFA)</label><input type="number" class="af" id="t3p" placeholder="13000"></div>
+            </div>
+          </div>
+          <button class="ab" onclick="saveWH()">✓ Enregistrer</button>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS -->
+      <div class="apage" id="page-testis">
+        <div class="acard">
+          <div class="acard-title">⭐ Témoignages <button class="ab ab-out" onclick="showTestiForm(null)">➕ Ajouter</button></div>
+          <div id="testiAdm"></div>
+        </div>
+        <div class="acard" id="testiForm" style="display:none">
+          <div class="acard-title" id="testiFormT">Ajouter un témoignage</div>
+          <input type="hidden" id="testiEId">
+          <div class="img-drop" onclick="document.getElementById('testiImgInp').click()">
+            <input type="file" id="testiImgInp" accept="image/*" onchange="handleTestiImg(event)">
+            <img src="" class="img-preview" id="testiImgPrev"><div id="testiImgPh"><div class="img-drop-ico">👤</div><div class="img-drop-txt">Photo client (optionnel)</div></div>
+          </div>
+          <div class="af-row"><div class="af-g"><label class="al">Nom</label><input type="text" class="af" id="tNm" placeholder="Aminata K."></div><div class="af-g"><label class="al">Ville</label><input type="text" class="af" id="tLc" placeholder="Abidjan, CI"></div></div>
+          <div class="af-g"><label class="al">Témoignage</label><textarea class="af af-ta" id="tTx" placeholder="Ce que dit la cliente..."></textarea></div>
+          <div class="af-row"><div class="af-g"><label class="al">Étoiles (1–5)</label><input type="number" class="af" id="tSt" min="1" max="5" value="5"></div><div class="af-g"><label class="al">Produits achetés</label><input type="text" class="af" id="tPd" placeholder="Nuisette Céleste x2"></div></div>
+          <div class="ab-row"><button class="ab" onclick="saveTesti()">✓ Enregistrer</button><button class="ab ab-out" onclick="document.getElementById('testiForm').style.display='none'">Annuler</button></div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="apage" id="page-faqs">
+        <div class="acard">
+          <div class="acard-title">❓ FAQ <button class="ab ab-out" onclick="showFaqForm(null)">➕ Ajouter</button></div>
+          <div id="faqAdm"></div>
+        </div>
+        <div class="acard" id="faqForm" style="display:none">
+          <div class="acard-title" id="faqFormT">Ajouter une question</div>
+          <input type="hidden" id="faqEId">
+          <div class="af-g"><label class="al">Question</label><input type="text" class="af" id="faqQ" placeholder="Comment se passe la livraison ?"></div>
+          <div class="af-g"><label class="al">Réponse</label><textarea class="af af-ta" id="faqA" placeholder="La livraison se fait sous 24–48h..."></textarea></div>
+          <div class="ab-row"><button class="ab" onclick="saveFaq()">✓ Enregistrer</button><button class="ab ab-out" onclick="document.getElementById('faqForm').style.display='none'">Annuler</button></div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="apage" id="page-orders">
+        <div class="acard">
+          <div class="acard-title">🛍️ Commandes</div>
+          <div class="adm-note green">📱 <strong>Les commandes WhatsApp</strong> arrivent directement sur le <strong>05 54 58 36 87</strong> avec le détail automatique. Les commandes du formulaire apparaissent ci-dessous.</div>
+          <div id="ordersAdm" style="margin-top:18px"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="apage" id="page-settings">
+        <div class="acard">
+          <div class="acard-title">⚙️ Paramètres</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">🔒 Mot de passe Admin</div>
+              <div class="af-g"><label class="al">Nouvel identifiant</label><input type="text" class="af" id="nU" placeholder="admin"></div>
+              <div class="af-g"><label class="al">Nouveau mot de passe</label><input type="password" class="af" id="nP" placeholder="Minimum 6 caractères"></div>
+              <div class="af-g"><label class="al">Confirmer</label><input type="password" class="af" id="nP2" placeholder="Répétez"></div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Identifiant actuel : <strong id="curUsr"></strong></p>
+              <button class="ab" onclick="savePW()">✓ Changer</button>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">📱 Numéro WhatsApp</div>
+              <div class="af-g"><label class="al">Numéro (sans +, ex: 2250554583687)</label><input type="text" class="af" id="nWA"></div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Format : 225 + numéro à 10 chiffres</p>
+              <button class="ab" onclick="saveSett()">✓ Enregistrer</button>
+              <div class="adm-note" style="margin-top:14px">💡 <strong>Astuce :</strong> Pour sauvegarder votre site avec tous vos produits, utilisez Ctrl+S (PC) ou "Partager → Enregistrer" (iPhone) pour télécharger une copie du fichier.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="adm-bottom-nav" id="admBottomNav">
+    <a onclick="aPage('dash',this)" class="on"><span>📊</span><span>Dashboard</span></a>
+    <a onclick="aPage('addprod',this)"><span>➕</span><span>Ajouter</span></a>
+    <a onclick="aPage('prods',this)"><span>📦</span><span>Produits</span></a>
+    <a onclick="aPage('orders',this)"><span>🛍️</span><span>Commandes</span></a>
+    <a onclick="aPage('settings',this)"><span>⚙️</span><span>Réglages</span></a>
+  </div>
+</div>
+<script>
+/* ── UTILS ─────────────────────────────────────────── */
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
+const catL=c=>({nuisette:'Nuisette',robe:'Robe',tshirt:'T-shirt'}[c]||c);
+const stars=n=>'★'.repeat(Math.max(1,Math.min(5,n||5)))+'☆'.repeat(5-Math.max(1,Math.min(5,n||5)));
+const LS={g:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let _toast;
+function toast(msg,ico='✓'){$('toast').innerHTML=ico+' <span>'+msg+'</span>';$('toast').classList.add('on');clearTimeout(_toast);_toast=setTimeout(()=>$('toast').classList.remove('on'),3000);}
+
+/* ── DATA ──────────────────────────────────────────── */
+function defProds(){return[
+  {id:1,name:'Nuisette Céleste',emoji:'🌙',img:'',cat:'nuisette',price:12500,original:16000,desc:'Nuisette en dentelle fine, silhouette flatteuse et tissu doux. Séduction maîtrisée pour la femme qui sait ce qu\'elle veut.',isNew:true,isPromo:true,isHot:true,stock:15,sizes:'XS,S,M,L,XL',color:'Noir'},
+  {id:2,name:'Nuisette Dorée',emoji:'✨',img:'',cat:'nuisette',price:14000,original:18000,desc:'Nuisette satinée avec reflets dorés, toucher soyeux et coupe asymétrique. Une pièce d\'exception.',isNew:false,isPromo:true,isHot:true,stock:8,sizes:'S,M,L,XL',color:'Doré'},
+  {id:3,name:'Nuisette Velours Rose',emoji:'🌹',img:'',cat:'nuisette',price:16500,original:20000,desc:'Nuisette en velours doux rose poudré. Douceur, élégance et féminité réunies.',isNew:true,isPromo:true,isHot:false,stock:6,sizes:'S,M,L',color:'Rose'},
+  {id:4,name:'Nuisette Noire Étoilée',emoji:'🌟',img:'',cat:'nuisette',price:11000,original:null,desc:'Nuisette noire ornée de broderies délicates. Intemporelle et séduisante.',isNew:false,isPromo:false,isHot:false,stock:20,sizes:'XS,S,M,L,XL,XXL',color:'Noir'},
+  {id:5,name:'Robe Soirée Royale',emoji:'👗',img:'',cat:'robe',price:28000,original:35000,desc:'Robe de soirée mi-longue avec décolleté subtil. Idéale pour mariages et soirées.',isNew:true,isPromo:true,isHot:false,stock:5,sizes:'S,M,L,XL',color:'Noir'},
+  {id:6,name:'Robe Midi Élégante',emoji:'🌸',img:'',cat:'robe',price:22000,original:null,desc:'Robe midi à manches courtes, taille cintrée. Du bureau à la soirée.',isNew:true,isPromo:false,isHot:false,stock:12,sizes:'XS,S,M,L,XL',color:'Beige'},
+  {id:7,name:'Robe Wrap Africaine',emoji:'🦋',img:'',cat:'robe',price:19500,original:24000,desc:'Robe portefeuille aux imprimés africains revisités. Élégance africaine moderne.',isNew:false,isPromo:true,isHot:true,stock:18,sizes:'S,M,L,XL',color:'Beige'},
+  {id:8,name:'T-shirt King Premium',emoji:'👕',img:'',cat:'tshirt',price:8500,original:null,desc:'T-shirt oversize en coton premium. Confort ultime et style chic.',isNew:false,isPromo:false,isHot:false,stock:30,sizes:'XS,S,M,L,XL,XXL',color:'Blanc'},
+  {id:9,name:'T-shirt Brodé Gold',emoji:'🔱',img:'',cat:'tshirt',price:9500,original:12000,desc:'T-shirt ajusté avec broderies dorées. Tendance et élégant.',isNew:true,isPromo:true,isHot:true,stock:22,sizes:'S,M,L,XL',color:'Noir'},
+];}
+function defTestis(){return[
+  {id:1,name:'Aminata K.',loc:'Abidjan, CI',txt:'La nuisette est magnifique ! Qualité et livraison rapide. Je recommande Mr King Shop à toutes mes amies.',stars:5,prod:'Nuisette Céleste x2',img:''},
+  {id:2,name:'Fatou D.',loc:'Dakar, Sénégal',txt:'J\'adore la robe commandée ! Exactement comme sur les photos. Service client réactif via WhatsApp.',stars:5,prod:'Robe Soirée Royale',img:''},
+  {id:3,name:'Marie-Claire N.',loc:'Paris, France',txt:'Des pièces élégantes qui allient style et confort. Mr King Shop a compris ce que les femmes veulent.',stars:5,prod:'Nuisette Dorée x3',img:''},
+];}
+function defFaqs(){return[
+  {id:1,q:'Comment se passe la livraison ?',a:'Livraison 24–48h à Abidjan. 3–5 jours pour les autres villes CI. International sur demande via WhatsApp au 05 54 58 36 87.'},
+  {id:2,q:'Quels modes de paiement acceptez-vous ?',a:'Orange Money (07 88 63 18 28), MTN Money (05 54 58 36 87), Wave (05 54 58 36 87). Paiement à la livraison disponible à Abidjan.'},
+  {id:3,q:'Puis-je retourner ou échanger un article ?',a:'Oui ! 48h après réception pour signaler un problème. Contactez-nous par WhatsApp au 05 54 58 36 87 avec une photo.'},
+  {id:4,q:'Comment passer une commande ?',a:'Ajoutez au panier et validez, OU cliquez le bouton WhatsApp sur n\'importe quel produit pour commander directement.'},
+  {id:5,q:'Les tailles sont-elles fidèles ?',a:'Nos tailles suivent les standards européens. En cas de doute, contactez-nous via WhatsApp — nous vous aidons à choisir.'},
+  {id:6,q:'Comment acheter en gros ?',a:'Envoyez "Je veux acheter en gros" au 05 54 58 36 87 sur WhatsApp. Réponse sous 1h, lundi–samedi 8h–20h.'},
+];}
+function defWH(){return{title:'Achetez en gros et revendez facilement',subtitle:'Nos nuisettes sont très demandées. Forte marge, livraison rapide.',conditions:'✅ Minimum : 12 pièces\n✅ Livraison assurée partout en CI\n✅ Paiement Mobile Money ou livraison',videoUrl:'',tiers:[{qty:12,price:14000},{qty:50,price:13500},{qty:100,price:13000}]};}
+function defPromo(){return{active:true,mainText:'Jusqu\'à',strongText:'-30% sur les Nuisettes',code:'KING30',endDate:'',offers:['2 achetés = 1 offert','Livraison gratuite dès 25 000 FCFA']};}
+
+let products=LS.g('mks4_products',null)||defProds();
+let cart=LS.g('mks4_cart',[]);
+let orders=LS.g('mks4_orders',[]);
+let testis=LS.g('mks4_testis',null)||defTestis();
+let faqs=LS.g('mks4_faqs',null)||defFaqs();
+let wh=LS.g('mks4_wh',null)||defWH();
+let promoConf=LS.g('mks4_promo',null)||defPromo();
+let sett=LS.g('mks4_sett',{wa:'2250554583687'});
+const sp=()=>LS.s('mks4_products',products);
+const sc=()=>LS.s('mks4_cart',cart);
+const getCreds=()=>LS.g('mks4_creds',{user:'admin',pass:'kingshop2025'});
+const getWA=()=>sett.wa||'2250554583687';
+const buildWALink=p=>`https://wa.me/${getWA()}?text=${encodeURIComponent('Bonjour Mr King Shop ! Je suis intéressée par : '+p.name+' – '+fmt(p.price))}`;
+const disc=p=>p.original?Math.round((1-p.price/p.original)*100):null;
+
+/* ── SCROLL / NAV ──────────────────────────────────── */
+window.addEventListener('scroll',()=>$('nav').classList.toggle('s',scrollY>56),{passive:true});
+const rvObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reval').forEach(el=>rvObs.observe(el));
+function toggleMob(){$('mobBg').classList.toggle('on');$('mobMenu').classList.toggle('on');}
+
+/* ── SEARCH & FILTER ───────────────────────────────── */
+let cFilter='all',sQ='',priceF='',sizeF='',colorF='';
+function doSearch(q){sQ=q.toLowerCase();renderProds();}
+function applyFilters(){priceF=$('priceF').value;sizeF=$('sizeF').value;colorF=$('colorF').value;renderProds();}
+function ftClick(btn,f){document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');cFilter=f;renderProds();$('shop').scrollIntoView({behavior:'smooth'});}
+function setFilter(f){cFilter=f;document.querySelectorAll('.ftab').forEach(b=>b.classList.toggle('on',b.dataset.f===f));renderProds();$('shop').scrollIntoView({behavior:'smooth'});}
+
+function filteredProds(){
+  return products.filter(p=>{
+    if(cFilter==='promo'&&!p.isPromo)return false;
+    if(cFilter==='new'&&!p.isNew)return false;
+    if(cFilter!=='all'&&cFilter!=='promo'&&cFilter!=='new'&&p.cat!==cFilter)return false;
+    if(sQ&&!p.name.toLowerCase().includes(sQ)&&!p.desc?.toLowerCase().includes(sQ)&&!catL(p.cat).toLowerCase().includes(sQ))return false;
+    if(priceF){const[lo,hi]=priceF.split('-');if(lo&&p.price<+lo)return false;if(hi&&hi!=='+'&&p.price>+hi)return false;if(hi==='+'&&p.price<+lo)return false;}
+    if(sizeF&&p.sizes&&!p.sizes.includes(sizeF))return false;
+    if(colorF&&p.color&&!p.color.toLowerCase().includes(colorF.toLowerCase()))return false;
+    return true;
+  });
+}
+
+/* ── PRODUCTS RENDER ───────────────────────────────── */
+function pImgHTML(p,fs=72){
+  if(p.img)return`<img src="${p.img}" alt="${p.name}" loading="lazy">`;
+  return`<div class="pcard-ph" style="font-size:${fs}px">${p.emoji||'🛍️'}</div>`;
+}
+function renderProds(){
+  const list=filteredProds();
+  const g=$('prodGrid');
+  const si=$('searchInfo');
+  if(sQ){si.style.display='block';si.textContent=list.length+' résultat(s) pour "'+sQ+'"';}
+  else si.style.display='none';
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:56px;color:var(--muted)"><div style="font-size:44px;margin-bottom:12px">🔍</div><p>Aucun produit trouvé.</p><button class="btn btn-ink" style="margin-top:18px" onclick="cFilter='all';sQ='';$('searchInp').value='';document.querySelector('.ftab').classList.add('on');document.querySelectorAll('.ftab:not(:first-child)').forEach(b=>b.classList.remove('on'));renderProds()">Voir tout le catalogue</button></div>`;return;}
+  g.innerHTML=list.map(p=>{const d=disc(p);return`<div class="pcard" onclick="openPM(${p.id})">
+    <div class="pcard-img">
+      ${pImgHTML(p)}
+      ${p.isPromo&&d?`<div class="pcard-badge bp">-${d}%</div>`:''}
+      ${p.isNew&&!p.isPromo?`<div class="pcard-badge bn">Nouveau</div>`:''}
+      ${p.isHot&&!p.isNew&&!p.isPromo?`<div class="pcard-badge bh">🔥</div>`:''}
+      <div class="pcard-actions">
+        <button class="padd" onclick="event.stopPropagation();addCart(${p.id})">Ajouter au panier</button>
+        <button class="pwa" onclick="event.stopPropagation();window.open('${buildWALink(p)}','_blank')" title="WhatsApp">💬</button>
+      </div>
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-cat">${catL(p.cat)}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-prices"><span class="pcard-p">${fmt(p.price)}</span>${p.original?`<span class="pcard-op">${fmt(p.original)}</span>`:''} ${d?`<span class="pcard-d">-${d}%</span>`:''}</div>
+      <div class="pcard-meta"><span class="pcard-stars">★★★★★</span><span class="pcard-sold">+${10+p.id*7} ventes</span></div>
+    </div>
+  </div>`;}).join('');
+}
+
+/* ── PRODUCT MODAL ─────────────────────────────────── */
+function openPM(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const d=disc(p);
+  $('pmImg').innerHTML=p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:`<div class="pm-ph">${p.emoji||'🛍️'}</div>`;
+  $('pmCat').textContent=catL(p.cat);$('pmName').textContent=p.name;
+  $('pmPrice').innerHTML=fmt(p.price)+(p.original?` <span style="font-size:14px;color:var(--muted);text-decoration:line-through;margin-left:7px">${fmt(p.original)}</span>`:'')+( d?` <span style="font-size:13px;color:var(--gold);margin-left:5px">-${d}%</span>`:'');
+  $('pmDesc').textContent=p.desc||'';
+  const szs=(p.sizes||'XS,S,M,L,XL').split(',').map(s=>s.trim()).filter(Boolean);
+  $('szRow').innerHTML=szs.map((s,i)=>`<button class="sz-btn ${i===1?'on':''}" onclick="document.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${s}</button>`).join('');
+  $('pmAddBtn').onclick=()=>{addCart(id);closePM();};
+  $('pmWABtn').href=buildWALink(p);
+  $('pmOverlay').classList.add('on');document.body.style.overflow='hidden';
+}
+function closePM(e){if(e&&e.target!==$('pmOverlay'))return;$('pmOverlay').classList.remove('on');document.body.style.overflow='';}
+
+/* ── CART ──────────────────────────────────────────── */
+function addCart(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(i=>i.id===id);if(ex)ex.qty++;else cart.push({id,qty:1});
+  sc();updateCartUI();toast(p.name+' ajouté !');openCart();
+}
+function removeCart(id){cart=cart.filter(i=>i.id!==id);sc();updateCartUI();}
+function updQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty=Math.max(1,i.qty+d);sc();updateCartUI();}
+function updateCartUI(){
+  const tot=cart.reduce((s,i)=>s+i.qty,0);
+  const cb=$('cartBadge');cb.textContent=tot;cb.classList.toggle('on',tot>0);
+  const body=$('cartBody'),foot=$('cartFoot');
+  if(!cart.length){body.innerHTML=`<div class="cart-empty-st"><div style="font-size:50px;margin-bottom:12px">🛍️</div><p style="font-size:14px;color:var(--muted)">Votre panier est vide.<br>Découvrez nos collections !</p></div>`;foot.style.display='none';return;}
+  foot.style.display='block';let total=0;
+  body.innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);if(!p)return'';total+=p.price*item.qty;
+    const imgH=p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:`<span class="cl-img-ph">${p.emoji||'🛍️'}</span>`;
+    return`<div class="cart-line"><div class="cl-img">${imgH}</div><div class="cl-info"><div class="cl-name">${p.name}</div><div class="cl-cat">${catL(p.cat)}</div><div class="cl-price">${fmt(p.price)}</div><div class="qty-row"><button class="qbtn" onclick="updQty(${p.id},-1)">−</button><span class="qnum">${item.qty}</span><button class="qbtn" onclick="updQty(${p.id},1)">+</button></div></div><button class="cl-del" onclick="removeCart(${p.id})" title="Supprimer">✕</button></div>`;
+  }).join('');
+  $('cartTot').textContent=fmt(total);
+}
+function openCart(){$('drawerBg').classList.add('on');$('cartDrawer').classList.add('on');document.body.style.overflow='hidden';}
+function closeCart(){$('drawerBg').classList.remove('on');$('cartDrawer').classList.remove('on');document.body.style.overflow='';}
+function orderWA(){if(!cart.length)return;let msg='Bonjour Mr King Shop ! Voici ma commande :\n\n';let tot=0;cart.forEach(i=>{const p=products.find(x=>x.id===i.id);if(!p)return;msg+=`• ${p.name} x${i.qty} = ${fmt(p.price*i.qty)}\n`;tot+=p.price*i.qty;});msg+=`\n*TOTAL : ${fmt(tot)}*`;window.open(`https://wa.me/${getWA()}?text=${encodeURIComponent(msg)}`,'_blank');}
+
+/* ── CHECKOUT ──────────────────────────────────────── */
+function openCheckout(){closeCart();$('chkOverlay').classList.add('on');document.body.style.overflow='hidden';}
+function closeChk(e){if(e&&e.target!==$('chkOverlay'))return;$('chkOverlay').classList.remove('on');document.body.style.overflow='';}
+function selPay(lbl){document.querySelectorAll('.popt').forEach(l=>l.classList.remove('on'));lbl.classList.add('on');}
+function submitOrder(){
+  const n=$('cN').value.trim(),p=$('cP').value.trim(),c=$('cC').value.trim(),a=$('cA').value.trim();
+  if(!n||!p||!c||!a){toast('⚠️ Remplissez tous les champs','⚠️');return;}
+  const pay=document.querySelector('.popt.on input')?.value||'—';
+  const o={id:Date.now(),name:n,phone:p,city:c,addr:a,pay,date:new Date().toLocaleString('fr-FR'),items:cart.map(i=>{const pr=products.find(x=>x.id===i.id);return{name:pr?.name,qty:i.qty,price:pr?.price};}),total:cart.reduce((s,i)=>s+i.qty*(products.find(x=>x.id===i.id)?.price||0),0)};
+  orders.push(o);LS.s('mks4_orders',orders);cart=[];sc();updateCartUI();closeChk();
+  $('sucOverlay').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeSuc(){$('sucOverlay').classList.remove('on');document.body.style.overflow='';}
+
+/* ── TESTIMONIALS ──────────────────────────────────── */
+function renderTestis(){
+  $('testiGrid').innerHTML=testis.map(t=>`<div class="tcard reval"><div class="tcard-hd"><div class="tcard-av">${t.img?`<img src="${t.img}" alt="${t.name}">`:(t.name||'?')[0].toUpperCase()}</div><div><div class="tcard-name">${t.name}</div><div class="tcard-loc">${t.loc}</div></div></div><div class="tcard-stars">${stars(t.stars)}</div><p class="tcard-txt">"${t.txt}"</p>${t.prod?`<div class="tcard-prod">✅ ${t.prod}</div>`:''}</div>`).join('');
+  document.querySelectorAll('#testiGrid .reval').forEach(el=>rvObs.observe(el));
+}
+
+/* ── FAQ ───────────────────────────────────────────── */
+function renderFaqs(){
+  $('faqList').innerHTML=faqs.map(f=>`<div class="faq-item" id="fi${f.id}"><button class="faq-q" onclick="tFaq(${f.id})">${f.q}<span class="faq-arr">+</span></button><div class="faq-a">${f.a}</div></div>`).join('');
+}
+function tFaq(id){const el=$('fi'+id);const was=el.classList.contains('on');document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('on'));if(!was)el.classList.add('on');}
+
+/* ── WHOLESALE ─────────────────────────────────────── */
+function renderWH(){
+  if($('whTitle'))$('whTitle').innerHTML='Achetez en gros et<br><em>'+wh.title.split(' ').slice(-2).join(' ')+'</em>';
+  if($('whSub'))$('whSub').textContent=wh.subtitle||'';
+  if($('whCond'))$('whCond').innerHTML=(wh.conditions||'').replace(/\n/g,'<br>');
+  const ths=$('whTiers');
+  if(ths&&wh.tiers)ths.innerHTML=wh.tiers.map((t,i)=>`<div class="tier ${i===1?'best':''}"><${i===1?'div class="tier-best-tag">⭐ Meilleur</div><':'span style="display:none">'}${i===1?'':'</span>'}<div class="tier-qty">${t.qty} <span>pièces</span></div><div class="tier-price"><div class="tier-unit">${fmt(t.price)}<span style="font-size:11px;color:rgba(255,255,255,.3);font-weight:400">/pce</span></div><div class="tier-total">= ${fmt(t.qty*t.price)}</div></div></div>`).join('');
+  const vw=$('whVideo');
+  if(vw)vw.innerHTML=wh.videoUrl?`<iframe src="${wh.videoUrl}" allowfullscreen></iframe>`:`<div class="wh-video-ph" id="whVideoPh"><div class="wh-video-ph-ico">▶️</div><div style="font-size:12px;margin-top:5px">Vidéo produits grossiste</div><div style="font-size:10px;margin-top:3px;opacity:.5">Ajoutez depuis l'admin</div></div>`;
+}
+
+/* ── PROMO ─────────────────────────────────────────── */
+let countdownInt;
+function renderPromo(){
+  const b=$('promoBanner');
+  if(!promoConf.active){b.style.display='none';return;}
+  b.style.display='';
+  if($('promoMain'))$('promoMain').textContent=promoConf.mainText||'Jusqu\'à';
+  if($('promoStrong'))$('promoStrong').textContent=promoConf.strongText||'';
+  if($('promoCodeDisp'))$('promoCodeDisp').textContent=promoConf.code||'';
+  const tags=$('offerTags');
+  if(tags&&promoConf.offers?.length){tags.innerHTML=promoConf.offers.map(o=>`<div class="offer-tag">${o}</div>`).join('')+`<div class="offer-tag">Code : <strong>${promoConf.code||''}</strong></div>`;}
+  startCD();
+}
+function startCD(){
+  clearInterval(countdownInt);
+  if(!promoConf.endDate){[$('cdH'),$('cdM'),$('cdS')].forEach(el=>{if(el)el.textContent='00'});return;}
+  function tick(){const diff=new Date(promoConf.endDate)-Date.now();if(diff<=0){[$('cdH'),$('cdM'),$('cdS')].forEach(el=>{if(el)el.textContent='00'});return;}const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);if($('cdH'))$('cdH').textContent=String(h).padStart(2,'0');if($('cdM'))$('cdM').textContent=String(m).padStart(2,'0');if($('cdS'))$('cdS').textContent=String(s).padStart(2,'0');}
+  tick();countdownInt=setInterval(tick,1000);
+}
+
+/* ── ADMIN LOGIN ───────────────────────────────────── */
+function openAdmLogin(){$('admLogin').classList.add('on');$('admU').value='';$('admPw').value='';$('admErr').textContent='';setTimeout(()=>$('admU').focus(),150);}
+function closeAdmLogin(){$('admLogin').classList.remove('on');}
+function doLogin(){const c=getCreds();if($('admU').value.trim()===c.user&&$('admPw').value===c.pass){closeAdmLogin();openAdm();}else{$('admErr').textContent='❌ Identifiant ou mot de passe incorrect';$('admPw').value='';}}
+
+/* ── ADMIN PANEL ───────────────────────────────────── */
+function openAdm(){$('admPanel').classList.add('on');document.body.style.overflow='hidden';aPage('dash',null);renderStats();}
+function closeAdm(){$('admPanel').classList.remove('on');document.body.style.overflow='';renderProds();renderTestis();renderFaqs();renderWH();renderPromo();}
+function aPage(pg,link){
+  document.querySelectorAll('.apage').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.adm-sb a,.adm-bottom-nav a').forEach(a=>a.classList.remove('on'));
+  $('page-'+pg).classList.add('on');
+  if(link)link.classList.add('on');
+  else{const m={dash:0,guide:1,prods:2,addprod:3,promo:4,wh:5,testis:6,faqs:7,orders:8,settings:9};const ls=document.querySelectorAll('.adm-sb a');if(ls[m[pg]])ls[m[pg]].classList.add('on');}
+  // sync bottom nav
+  const bm={dash:0,addprod:1,prods:2,orders:3,settings:4};const bls=document.querySelectorAll('.adm-bottom-nav a');if(bls[bm[pg]])bls[bm[pg]].classList.add('on');
+  if(pg==='dash')renderStats();
+  if(pg==='prods')renderProdTable();
+  if(pg==='addprod')clearForm();
+  if(pg==='promo')fillPromoF();
+  if(pg==='wh')fillWHF();
+  if(pg==='testis')renderTestiAdm();
+  if(pg==='faqs')renderFaqAdm();
+  if(pg==='orders')renderOrdersAdm();
+  if(pg==='settings'){$('curUsr').textContent=getCreds().user;$('nWA').value=getWA();}
+}
+function renderStats(){
+  $('statRow').innerHTML=[{n:products.length,l:'Produits'},{n:products.filter(p=>p.isPromo).length,l:'Promotions'},{n:products.filter(p=>p.isNew).length,l:'Nouveautés'},{n:orders.length,l:'Commandes'}].map(s=>`<div class="scard"><div class="scard-n">${s.n}</div><div class="scard-l">${s.l}</div></div>`).join('');
+}
+
+/* ── PRODUCT FORM ──────────────────────────────────── */
+let curImg='';
+function handleImg(e){const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){toast('⚠️ Image trop grande (max 8MB)','⚠️');return;}const r=new FileReader();r.onload=ev=>{curImg=ev.target.result;$('imgPrev').src=curImg;$('imgPrev').style.display='block';$('imgPh').style.display='none';toast('✓ Photo chargée !')};r.readAsDataURL(f);}
+function toggleDetails(btn){const s=$('detailsSection');const open=s.style.display==='block';s.style.display=open?'none':'block';btn.textContent=open?'⬇️ Afficher les options détaillées':'⬆️ Masquer les options détaillées';}
+function syncName(){} // placeholder
+function clearForm(){
+  $('editId').value='';$('fNm').value='';$('fPr').value='';$('fSt').value='';
+  if($('fEm'))$('fEm').value='';if($('fCt'))$('fCt').value='nuisette';if($('fOr'))$('fOr').value='';
+  if($('fDs'))$('fDs').value='';if($('fSz'))$('fSz').value='';if($('fCl'))$('fCl').value='';
+  $('tNew').classList.remove('on');$('tPro').classList.remove('on');$('tHot').classList.remove('on');
+  curImg='';$('imgPrev').src='';$('imgPrev').style.display='none';$('imgPh').style.display='block';$('imgInp').value='';
+  $('formTitle').textContent='➕ Ajouter un produit';
+  $('saveBtn').textContent='✓ Enregistrer le produit';
+  $('cancelBtn').style.display='none';
+  $('quickAddSection').style.display='grid';
+  const ds=$('detailsSection');if(ds)ds.style.display='none';
+  const dtb=document.querySelector('[onclick*="toggleDetails"]');if(dtb)dtb.textContent='⬇️ Afficher les options détaillées';
+}
+function saveQuickProd(){
+  const name=$('fNm').value.trim(),price=parseFloat($('fPr').value);
+  if(!name){toast('⚠️ Le nom est requis','⚠️');return;}
+  if(!price||price<=0){toast('⚠️ Le prix est requis','⚠️');return;}
+  const data={id:Date.now(),name,emoji:'🛍️',img:'',cat:'nuisette',price,original:null,desc:'',stock:parseInt($('fSt').value)||0,sizes:'XS,S,M,L,XL',color:'',isNew:false,isPromo:false,isHot:false};
+  const eid=$('editId').value;
+  if(eid){const i=products.findIndex(x=>x.id===parseInt(eid));if(i>-1)products[i]={...products[i],...data};}
+  else products.push(data);
+  sp();clearForm();renderStats();renderProdTable();toast('✓ "'+name+'" ajouté en 30 secondes !');aPage('prods',null);
+}
+function saveProd(){
+  const name=$('fNm').value.trim(),price=parseFloat($('fPr').value);
+  if(!name){toast('⚠️ Le nom est requis','⚠️');return;}
+  if(!price||price<=0){toast('⚠️ Le prix est requis','⚠️');return;}
+  const data={name,emoji:$('fEm')?.value.trim()||'🛍️',img:curImg,cat:$('fCt')?.value||'nuisette',price,original:parseFloat($('fOr')?.value)||null,desc:$('fDs')?.value.trim()||'',stock:parseInt($('fSt').value)||0,sizes:$('fSz')?.value.trim()||'XS,S,M,L,XL',color:$('fCl')?.value.trim()||'',isNew:$('tNew').classList.contains('on'),isPromo:$('tPro').classList.contains('on'),isHot:$('tHot').classList.contains('on')};
+  const eid=$('editId').value;
+  if(eid){const i=products.findIndex(x=>x.id===parseInt(eid));if(i>-1)products[i]={...products[i],...data};toast('✓ "'+name+'" modifié !');}
+  else{data.id=Date.now();products.push(data);toast('✓ "'+name+'" ajouté !');}
+  sp();clearForm();renderStats();aPage('prods',null);
+}
+function editProd(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  aPage('addprod',null);
+  $('editId').value=id;$('fNm').value=p.name||'';$('fPr').value=p.price||'';$('fSt').value=p.stock??0;
+  if($('fEm'))$('fEm').value=p.emoji||'';if($('fCt'))$('fCt').value=p.cat||'nuisette';
+  if($('fOr'))$('fOr').value=p.original||'';if($('fDs'))$('fDs').value=p.desc||'';
+  if($('fSz'))$('fSz').value=p.sizes||'';if($('fCl'))$('fCl').value=p.color||'';
+  if(p.isNew)$('tNew').classList.add('on');else $('tNew').classList.remove('on');
+  if(p.isPromo)$('tPro').classList.add('on');else $('tPro').classList.remove('on');
+  if(p.isHot)$('tHot').classList.add('on');else $('tHot').classList.remove('on');
+  curImg=p.img||'';
+  if(p.img){$('imgPrev').src=p.img;$('imgPrev').style.display='block';$('imgPh').style.display='none';}
+  $('imgInp').value='';$('quickAddSection').style.display='none';
+  const ds=$('detailsSection');if(ds)ds.style.display='block';
+  $('formTitle').textContent='✏️ Modifier : '+p.name;$('saveBtn').textContent='✓ Enregistrer les modifications';$('cancelBtn').style.display='inline-flex';
+  $('page-addprod').scrollIntoView({behavior:'smooth'});
+}
+function cancelEdit(){clearForm();}
+function renderProdTable(){
+  const tb=$('prodTbody');if(!tb)return;
+  if(!products.length){tb.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)">Aucun produit. Cliquez "Ajouter" pour commencer.</td></tr>`;return;}
+  tb.innerHTML=products.map(p=>{const d=disc(p);return`<tr><td><div class="ptable-img">${p.img?`<img src="${p.img}" alt="${p.name}">`:(p.emoji||'🛍️')}</div></td><td style="font-weight:700">${p.name}</td><td>${catL(p.cat)}</td><td style="font-weight:800">${fmt(p.price)}${d?` <span style="font-size:10px;color:var(--gold)">-${d}%</span>`:''}</td><td>${p.stock??0}</td><td>${p.isNew?'<span style="background:#e8f5e9;color:#2e7d32;font-size:9px;padding:3px 7px;font-weight:800;letter-spacing:1px;border-radius:3px">NOUVEAU</span> ':''}${p.isPromo?'<span style="background:rgba(201,162,74,.15);color:var(--gold3);font-size:9px;padding:3px 7px;font-weight:800;letter-spacing:1px;border-radius:3px">PROMO</span> ':''}</td><td><div class="ptable-acts"><button class="tba tba-e" onclick="editProd(${p.id})">✏️ Modifier</button><button class="tba tba-d" onclick="delProd(${p.id})">🗑️</button></div></td></tr>`;}).join('');
+}
+function delProd(id){const p=products.find(x=>x.id===id);if(!p||!confirm('Supprimer "'+p.name+'" définitivement ?'))return;products=products.filter(x=>x.id!==id);cart=cart.filter(i=>i.id!==id);sp();sc();updateCartUI();renderProdTable();renderStats();toast('🗑️ "'+p.name+'" supprimé');}
+
+/* ── PROMO FORM ────────────────────────────────────── */
+function fillPromoF(){if(promoConf.active)$('promoTog').classList.add('on');else $('promoTog').classList.remove('on');$('prTxt').value=promoConf.mainText||'';$('prStr').value=promoConf.strongText||'';$('prCode').value=promoConf.code||'';$('prEnd').value=promoConf.endDate||'';$('prOffers').value=(promoConf.offers||[]).join('\n');}
+function savePromo(){promoConf={active:$('promoTog').classList.contains('on'),mainText:$('prTxt').value.trim(),strongText:$('prStr').value.trim(),code:$('prCode').value.trim(),endDate:$('prEnd').value,offers:$('prOffers').value.split('\n').filter(Boolean)};LS.s('mks4_promo',promoConf);renderPromo();toast('✓ Promotions mises à jour !');}
+
+/* ── WHOLESALE FORM ────────────────────────────────── */
+function fillWHF(){$('wTit').value=wh.title||'';$('wSub').value=wh.subtitle||'';$('wCond').value=wh.conditions||'';$('wVid').value=wh.videoUrl||'';if(wh.tiers?.length>=3){$('t1q').value=wh.tiers[0].qty;$('t1p').value=wh.tiers[0].price;$('t2q').value=wh.tiers[1].qty;$('t2p').value=wh.tiers[1].price;$('t3q').value=wh.tiers[2].qty;$('t3p').value=wh.tiers[2].price;}}
+function saveWH(){wh={title:$('wTit').value.trim(),subtitle:$('wSub').value.trim(),conditions:$('wCond').value.trim(),videoUrl:$('wVid').value.trim(),tiers:[{qty:+$('t1q').value||12,price:+$('t1p').value||14000},{qty:+$('t2q').value||50,price:+$('t2p').value||13500},{qty:+$('t3q').value||100,price:+$('t3p').value||13000}]};LS.s('mks4_wh',wh);toast('✓ Section grossiste mise à jour !');}
+
+/* ── TESTIMONIALS ADMIN ────────────────────────────── */
+let testiImg='';
+function handleTestiImg(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{testiImg=ev.target.result;$('testiImgPrev').src=testiImg;$('testiImgPrev').style.display='block';$('testiImgPh').style.display='none';};r.readAsDataURL(f);}
+function renderTestiAdm(){$('testiAdm').innerHTML=testis.map(t=>`<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)"><div style="width:40px;height:40px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--ink);flex-shrink:0">${t.img?`<img src="${t.img}" style="width:100%;height:100%;object-fit:cover">`:(t.name||'?')[0]}</div><div style="flex:1"><strong style="font-size:13px">${t.name}</strong> — <span style="color:var(--muted);font-size:12px">${t.loc}</span><div style="font-size:12px;color:var(--muted);margin-top:2px">${(t.txt||'').substring(0,55)}...</div></div><div style="display:flex;gap:6px"><button class="tba tba-e" onclick="showTestiForm(${t.id})">✏️</button><button class="tba tba-d" onclick="delTesti(${t.id})">🗑️</button></div></div>`).join('');}
+function showTestiForm(id){$('testiForm').style.display='block';testiImg='';$('testiImgPrev').style.display='none';$('testiImgPh').style.display='block';$('testiImgInp').value='';if(id){const t=testis.find(x=>x.id===id);if(!t)return;$('testiEId').value=id;$('tNm').value=t.name||'';$('tLc').value=t.loc||'';$('tTx').value=t.txt||'';$('tSt').value=t.stars||5;$('tPd').value=t.prod||'';if(t.img){$('testiImgPrev').src=t.img;$('testiImgPrev').style.display='block';$('testiImgPh').style.display='none';testiImg=t.img;}$('testiFormT').textContent='Modifier le témoignage';}else{$('testiEId').value='';$('tNm').value='';$('tLc').value='';$('tTx').value='';$('tSt').value=5;$('tPd').value='';$('testiFormT').textContent='Ajouter un témoignage';}$('testiForm').scrollIntoView({behavior:'smooth'});}
+function saveTesti(){const n=$('tNm').value.trim(),tx=$('tTx').value.trim();if(!n||!tx){toast('⚠️ Nom et témoignage requis','⚠️');return;}const d={name:n,loc:$('tLc').value.trim(),txt:tx,stars:+$('tSt').value||5,prod:$('tPd').value.trim(),img:testiImg};const eid=$('testiEId').value;if(eid){const i=testis.findIndex(x=>x.id===+eid);if(i>-1)testis[i]={...testis[i],...d};}else{d.id=Date.now();testis.push(d);}LS.s('mks4_testis',testis);renderTestiAdm();renderTestis();$('testiForm').style.display='none';toast('✓ Témoignage enregistré !');}
+function delTesti(id){if(!confirm('Supprimer ce témoignage ?'))return;testis=testis.filter(x=>x.id!==id);LS.s('mks4_testis',testis);renderTestiAdm();renderTestis();toast('🗑️ Supprimé');}
+
+/* ── FAQ ADMIN ─────────────────────────────────────── */
+function renderFaqAdm(){$('faqAdm').innerHTML=faqs.map(f=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)"><div style="flex:1"><strong style="font-size:13px">${f.q}</strong><div style="font-size:12px;color:var(--muted);margin-top:3px">${(f.a||'').substring(0,70)}...</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="tba tba-e" onclick="showFaqForm(${f.id})">✏️</button><button class="tba tba-d" onclick="delFaq(${f.id})">🗑️</button></div></div>`).join('');}
+function showFaqForm(id){$('faqForm').style.display='block';if(id){const f=faqs.find(x=>x.id===id);if(!f)return;$('faqEId').value=id;$('faqQ').value=f.q||'';$('faqA').value=f.a||'';$('faqFormT').textContent='Modifier';}else{$('faqEId').value='';$('faqQ').value='';$('faqA').value='';$('faqFormT').textContent='Ajouter une question';}$('faqForm').scrollIntoView({behavior:'smooth'});}
+function saveFaq(){const q=$('faqQ').value.trim(),a=$('faqA').value.trim();if(!q||!a){toast('⚠️ Question et réponse requises','⚠️');return;}const eid=$('faqEId').value;if(eid){const i=faqs.findIndex(x=>x.id===+eid);if(i>-1)faqs[i]={...faqs[i],q,a};}else faqs.push({id:Date.now(),q,a});LS.s('mks4_faqs',faqs);renderFaqAdm();renderFaqs();$('faqForm').style.display='none';toast('✓ FAQ mise à jour !');}
+function delFaq(id){if(!confirm('Supprimer ?'))return;faqs=faqs.filter(x=>x.id!==id);LS.s('mks4_faqs',faqs);renderFaqAdm();renderFaqs();toast('🗑️ Supprimé');}
+
+/* ── ORDERS ADMIN ──────────────────────────────────── */
+function renderOrdersAdm(){const el=$('ordersAdm');if(!orders.length){el.innerHTML='<p style="font-size:14px;color:var(--muted);padding:16px 0">Aucune commande enregistrée pour l\'instant.</p>';return;}el.innerHTML=orders.slice().reverse().map(o=>`<div style="border:1px solid var(--border);border-radius:var(--r8);padding:14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:7px;margin-bottom:8px"><div><strong>${o.name}</strong><span style="font-size:12px;color:var(--muted);margin-left:9px">${o.date}</span></div><strong style="color:var(--gold3)">${fmt(o.total)}</strong></div><div style="font-size:13px;color:var(--muted)">📞 ${o.phone} · 📍 ${o.city}, ${o.addr} · 💳 ${o.pay}</div><div style="font-size:12px;margin-top:7px;color:var(--muted)">${(o.items||[]).map(i=>i.name+' x'+i.qty).join(' · ')}</div></div>`).join('');}
+
+/* ── SETTINGS ──────────────────────────────────────── */
+function savePW(){const u=$('nU').value.trim(),p=$('nP').value,p2=$('nP2').value;if(!u||!p){toast('⚠️ Champs requis','⚠️');return;}if(p!==p2){toast('⚠️ Mots de passe différents','⚠️');return;}if(p.length<6){toast('⚠️ Minimum 6 caractères','⚠️');return;}LS.s('mks4_creds',{user:u,pass:p});$('curUsr').textContent=u;$('nU').value='';$('nP').value='';$('nP2').value='';toast('✓ Mot de passe mis à jour !');}
+function saveSett(){const wa=$('nWA').value.trim().replace(/\D/g,'');if(wa.length<10){toast('⚠️ Numéro invalide','⚠️');return;}sett={wa};LS.s('mks4_sett',sett);toast('✓ Paramètres sauvegardés !');}
+
+/* ── INIT ──────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProds();renderTestis();renderFaqs();renderWH();renderPromo();updateCartUI();
+  // Particles
+  const hero=document.querySelector('.hero');
+  for(let i=0;i<16;i++){const p=document.createElement('div');const size=1+Math.random()*2;p.style.cssText=`position:absolute;width:${size}px;height:${size}px;background:var(--gold);border-radius:50%;left:${Math.random()*100}%;bottom:-10px;opacity:0;pointer-events:none;animation:pf ${7+Math.random()*8}s linear ${Math.random()*7}s infinite`;hero.appendChild(p);}
+  if(!document.getElementById('pfAnim')){const s=document.createElement('style');s.id='pfAnim';s.textContent='@keyframes pf{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-95vh) translateX('+(Math.random()>0.5?'':'-')+'50px);opacity:0}}';document.head.appendChild(s);}
+});
+</script>
+</body>
+</html>
